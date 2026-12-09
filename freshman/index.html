@@ -6,7 +6,7 @@
   <title>元智新生攻略</title>
   <link href="https://fonts.googleapis.com/css2?family=Iansui&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
   <!-- ?v=數字：改版時把數字加 1，瀏覽器就會抓新的檔案，不會用舊的快取 -->
-  <link rel="stylesheet" href="style.css?v=36">
+  <link rel="stylesheet" href="style.css?v=37">
 </head>
 <body>
   <div class="phone">
@@ -85,6 +85,9 @@
         <a class="board side-btn" href="https://www.yzu.edu.tw/index.php/tw/news-tw/activity-tw" target="_blank">
           活動
         </a>
+        <button class="board side-btn" id="btnLandmark">
+          地標
+        </button>
         <button class="board side-btn" id="btnSetting">
           設定
         </button>
@@ -218,6 +221,36 @@
     </section>
 
     <!-- ===== 點名：拍照打卡，記錄時間 ===== -->
+    <!-- 找地標：拍校園地標的照片，模型認出是哪一個就收集起來 -->
+    <section class="screen landmark hidden" id="landmark">
+      <button class="board back" id="btnLandmarkBack">返回</button>
+
+      <!-- 右上角相機（跟點名一樣） -->
+      <label class="board camera-btn">
+        <span class="camera-icon"></span>
+        拍照
+        <input type="file" id="landmarkInput" accept="image/*" capture="environment">
+      </label>
+
+      <div class="board attend-title">找地標</div>
+      <p class="attend-count" id="landmarkCount">已找到 0 / 5 個</p>
+
+      <!-- 拍到的照片和辨識結果 -->
+      <div class="board landmark-result">
+        <img class="landmark-photo hidden" id="landmarkPhoto" alt="拍到的照片">
+        <p class="landmark-text" id="landmarkText">到校園裡找這五個地標，按右上角拍照！</p>
+      </div>
+
+      <!-- 五個地標的收集進度 -->
+      <div class="landmark-list">
+        <div class="board landmark-item" id="lm0">？？？</div>
+        <div class="board landmark-item" id="lm1">？？？</div>
+        <div class="board landmark-item" id="lm2">？？？</div>
+        <div class="board landmark-item" id="lm3">？？？</div>
+        <div class="board landmark-item" id="lm4">？？？</div>
+      </div>
+    </section>
+
     <section class="screen attend hidden" id="attend">
       <button class="board back" id="btnAttendBack">返回</button>
 
@@ -287,6 +320,6 @@
 
   </div>
 
-  <script src="script.js?v=27"></script>
+  <script src="script.js?v=28"></script>
 </body>
 </html>

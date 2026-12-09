@@ -776,3 +776,143 @@ cameraInput.addEventListener("change", function () {
 
   cameraInput.value = "";   // 清掉，下次拍同一張也會觸發
 });
+
+// ===== 找地標：拍照，模型認出是哪一個地標 =====
+let landmark = document.getElementById("landmark");
+let landmarkInput = document.getElementById("landmarkInput");
+let landmarkPhoto = document.getElementById("landmarkPhoto");
+let landmarkText = document.getElementById("landmarkText");
+let landmarkCount = document.getElementById("landmarkCount");
+
+// 模型的 6 個答案（順序跟訓練時一樣，最後一個是「不是地標」）
+let landmarkNames = ["咖啡園", "讀書明理做人石碑", "校犬長毛紀念碑", "有蛇出沒告示牌", "紅色雕塑", "其他"];
+
+// 找到了沒：一個字代表一個地標，"1" 找到、"0" 還沒，例如 "10100"
+let found = localStorage.getItem("landmarks");
+if (!found) {
+  found = "00000";
+}
+
+let net = null;         // MobileNet：把照片變成特徵
+let landmarkModel = null;   // 我們訓練的分類層：特徵 → 6 個分數
+let modelLoading = false;
+
+// 更新五個地標的板子和數量
+function showFound() {
+  let count = 0;
+  for (let i = 0; i < 5; i++) {
+    let item = document.getElementById("lm" + i);
+    if (found[i] === "1") {
+      item.textContent = landmarkNames[i];
+      item.classList.add("found");
+      count = count + 1;
+    } else {
+      item.textContent = "？？？";
+      item.classList.remove("found");
+    }
+  }
+  landmarkCount.textContent = "已找到 " + count + " / 5 個";
+  if (count === 5) {
+    landmarkCount.textContent = "五個地標全部找到了！";
+  }
+}
+showFound();
+
+// 【超出 W8】載入一個 js 檔（用完才載，不拖慢遊戲一開始）
+function loadScript(src) {
+  return new Promise(function (resolve, reject) {
+    let s = document.createElement("script");
+    s.src = src;
+    s.onload = resolve;
+    s.onerror = reject;
+    document.head.appendChild(s);
+  });
+}
+
+// 【超出 W8】第一次打開時才載入模型（約 16 MB）
+async function loadModel() {
+  if (net || modelLoading) {
+    return;
+  }
+  modelLoading = true;
+  landmarkText.textContent = "模型載入中，請稍等……";
+  try {
+    await loadScript("models/tf.min.js");
+    await loadScript("models/mobilenet.min.js");
+    // inputRange 一定要寫，不然結果會錯
+    net = await mobilenet.load({ version: 2, alpha: 1.0, modelUrl: "models/mobilenet/model.json", inputRange: [0, 1] });
+    landmarkModel = await tf.loadLayersModel("models/landmark.json");
+    landmarkText.textContent = "到校園裡找這五個地標，按右上角拍照！";
+  } catch (e) {
+    landmarkText.textContent = "模型載入失敗，請檢查網路後再打開一次";
+  }
+  modelLoading = false;
+}
+
+// 打開找地標
+document.getElementById("btnLandmark").addEventListener("click", function () {
+  home.classList.add("hidden");
+  landmark.classList.remove("hidden");
+  loadModel();
+});
+
+// 返回校園
+document.getElementById("btnLandmarkBack").addEventListener("click", function () {
+  landmark.classList.add("hidden");
+  home.classList.remove("hidden");
+});
+
+// 拍好照片之後：等照片讀進來，再交給模型
+landmarkInput.addEventListener("change", function () {
+  let file = landmarkInput.files[0];
+  if (!file) {
+    return;
+  }
+  landmarkPhoto.src = URL.createObjectURL(file);   // 【超出 W8】
+  landmarkPhoto.classList.remove("hidden");
+  landmarkText.textContent = "辨識中……";
+  landmarkInput.value = "";   // 同一張可以再選一次
+});
+
+landmarkPhoto.addEventListener("load", function () {
+  guessLandmark();
+});
+
+// 【超出 W8】用模型猜照片是哪一個地標
+async function guessLandmark() {
+  if (!net) {
+    await loadModel();
+    if (!net) {
+      return;
+    }
+  }
+  let result = landmarkModel.predict(net.infer(landmarkPhoto, true));
+  let scores = await result.data();   // 6 個分數，加起來是 1
+  result.dispose();
+
+  // 找最高分的那一個
+  let best = 0;
+  for (let i = 1; i < 6; i++) {
+    if (scores[i] > scores[best]) {
+      best = i;
+    }
+  }
+  let percent = Math.round(scores[best] * 100);
+
+  // 最高分是「其他」，或分數不到 70%，就當作沒認出來
+  if (best === 5 || scores[best] < 0.7) {
+    landmarkText.textContent = "這裡好像不是地標，換個角度再拍一次！";
+    return;
+  }
+
+  let name = landmarkNames[best];
+  if (found[best] === "1") {
+    landmarkText.textContent = "這是「" + name + "」（" + percent + "%）\n已經找過囉！";
+  } else {
+    // 把第 best 個字改成 "1"
+    found = found.substring(0, best) + "1" + found.substring(best + 1);
+    localStorage.setItem("landmarks", found);
+    landmarkText.textContent = "找到了！這是「" + name + "」（" + percent + "%）";
+    showFound();
+  }
+}
