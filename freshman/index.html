@@ -6,7 +6,7 @@
   <title>元智新生攻略</title>
   <link href="https://fonts.googleapis.com/css2?family=Iansui&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
   <!-- ?v=數字：改版時把數字加 1，瀏覽器就會抓新的檔案，不會用舊的快取 -->
-  <link rel="stylesheet" href="style.css?v=37">
+  <link rel="stylesheet" href="style.css?v=56">
 </head>
 <body>
   <div class="phone">
@@ -14,7 +14,7 @@
     <!-- ===== 遊戲起始畫面：選角色、取名字 ===== -->
     <section class="screen start" id="start">
       <div class="board start-title">
-        <span class="y">Y</span><span class="z">Z</span><span class="u">U</span> 校園冒險
+        <span class="y">Y</span><span class="z">Z</span><span class="u">U</span> 校園遊戲
       </div>
 
       <div class="board start-panel">
@@ -69,7 +69,7 @@
         <div class="info">
           <p class="name" id="playerName">Molly</p>
           <p class="title">Lv.1 大一新生</p>
-          <div class="bar"><div class="fill" id="fill"></div></div>
+          <div class="bar"><div class="fill" id="fill"></div><span class="exp-text" id="expText">0%</span></div>
         </div>
       </div>
 
@@ -81,12 +81,8 @@
         <button class="board side-btn" id="btnAttend">
           點名
         </button>
-        <!-- 活動：直接打開學校官網的「活動與演講」 -->
-        <a class="board side-btn" href="https://www.yzu.edu.tw/index.php/tw/news-tw/activity-tw" target="_blank">
-          活動
-        </a>
-        <button class="board side-btn" id="btnLandmark">
-          地標
+        <button class="board side-btn" id="btnMiniGames">
+          遊戲
         </button>
         <button class="board side-btn" id="btnSetting">
           設定
@@ -111,7 +107,7 @@
 
       <!-- 最下方：遊戲名稱 -->
       <div class="board banner">
-        <span class="y">Y</span><span class="z">Z</span><span class="u">U</span> 校園冒險
+        <span class="y">Y</span><span class="z">Z</span><span class="u">U</span> 校園遊戲
       </div>
 
       <!-- 小提示板 -->
@@ -198,26 +194,119 @@
 
 
     <!-- ===== 教學大樓：校園問答 ===== -->
+    <!-- 教學大樓：選要玩問答還是遊戲 -->
+    <section class="screen building hidden" id="building">
+      <button class="board back" id="btnBuildingBack">返回</button>
+      <div class="board attend-title">教學大樓</div>
+      <div class="building-menu">
+        <button class="board building-btn" id="btnGoQuiz">
+          問答
+          <span class="building-sub">元智校園問答</span>
+        </button>
+        <button class="board building-btn" id="btnGoAI">
+          AI 程式設計
+          <span class="building-sub">AI 題目 5 題</span>
+        </button>
+        <button class="board building-btn" id="btnGoWeb">
+          Web 新手村
+          <span class="building-sub">8 週測驗</span>
+        </button>
+        <button class="board building-btn" id="btnGoLandmark">
+          大地遊戲
+          <span class="building-sub">拍照找地標</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== 小遊戲 ===== -->
+    <section class="screen building hidden" id="miniGames">
+      <button class="board back" id="btnMiniBack">返回</button>
+      <div class="board attend-title">小遊戲</div>
+      <div class="building-menu">
+        <button class="board building-btn" id="btnGoTap">
+          狂點 10 秒
+          <span class="building-sub">看你手指有多快</span>
+        </button>
+        <button class="board building-btn" id="btnGoSnake">
+          貪吃蛇
+          <span class="building-sub">吃越多越長，別撞牆</span>
+        </button>
+        <button class="board building-btn" id="btnGoReact">
+          反應力測試
+          <span class="building-sub">變綠色就快按</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 狂點 10 秒 -->
+    <section class="screen building hidden" id="tapGame">
+      <button class="board back mini-back">返回</button>
+      <div class="board attend-title">狂點 10 秒</div>
+      <p class="attend-count" id="tapInfo">按一下圓圈就開始，10 秒內狂點！</p>
+      <button class="board tap-big" id="tapBig">開始</button>
+      <p class="attend-count" id="tapBest">最高紀錄：0 下</p>
+    </section>
+
+    <!-- 貪吃蛇 -->
+    <section class="screen building hidden" id="snakeGame">
+      <button class="board back mini-back">返回</button>
+      <div class="board attend-title">貪吃蛇</div>
+      <p class="attend-count snake-info" id="snakeInfo">分數：0　最高：0</p>
+      <!-- 15×15 格子由 script.js 用迴圈做出來 -->
+      <div class="snake-board" id="snakeBoard"></div>
+      <!-- 方向鍵，中間是開始 -->
+      <div class="snake-pad">
+        <button class="board pad-btn pad-up" id="padUp">上</button>
+        <button class="board pad-btn pad-left" id="padLeft">左</button>
+        <button class="board pad-btn pad-mid" id="snakeStart">開始</button>
+        <button class="board pad-btn pad-right" id="padRight">右</button>
+        <button class="board pad-btn pad-down" id="padDown">下</button>
+      </div>
+    </section>
+
+    <!-- 反應力測試 -->
+    <section class="screen building hidden" id="reactGame">
+      <button class="board back mini-back">返回</button>
+      <div class="board attend-title">反應力測試</div>
+      <p class="attend-count" id="reactInfo">按下面的大按鈕開始，變綠色就馬上再按一次！</p>
+      <button class="board react-big" id="reactBig">開始</button>
+      <p class="attend-count" id="reactBest">最快紀錄：還沒有</p>
+    </section>
+
+    <!-- Web 新手村：先選第幾週（背景跟教學大樓一樣），點了才進教室作答 -->
+    <section class="screen building weeks hidden" id="weeks">
+      <button class="board back" id="btnWeeksBack">返回</button>
+      <div class="board attend-title">Web 新手村</div>
+      <!-- 8 個週次按鈕由 script.js 用迴圈做出來 -->
+      <div class="week-list" id="weekList"></div>
+    </section>
+
+    <!-- 問答：教室背景，題目寫在畫裡的黑板上 -->
     <section class="screen quiz hidden" id="quiz">
+      <!-- 教室圖和黑板上的字包在一起，螢幕大小不同字也會對準黑板 -->
+      <div class="classroom">
+        <img class="classroom-img" src="images/classroom.webp" alt="教室">
+        <div class="board-text">
+          <p class="chalk-small" id="quizNo">第 1 題</p>
+          <p class="chalk-q" id="quizQ">準備好了嗎？</p>
+          <p class="chalk-small" id="quizHint"></p>
+        </div>
+      </div>
+
       <button class="board back" id="btnQuizBack">返回</button>
-      <div class="board quiz-title">元智校園問答</div>
 
-      <!-- 黑板：題目寫在這裡 -->
-      <div class="chalkboard">
-        <p class="chalk-small" id="quizNo">第 1 題</p>
-        <p class="chalk-q" id="quizQ">準備好了嗎？</p>
-        <p class="chalk-small" id="quizHint"></p>
+      <!-- 下面：選項、分數、開始鍵 -->
+      <div class="quiz-bottom">
+        <div class="choices hidden" id="choices">
+          <button class="board choice" id="choiceA">A</button>
+          <button class="board choice" id="choiceB">B</button>
+          <button class="board choice" id="choiceC">C</button>
+          <!-- 第四個選項：只有 AI 程式設計的題目會用到 -->
+          <button class="board choice hidden" id="choiceD">D</button>
+        </div>
+        <div class="board quiz-score">答對 <b id="rightText">0</b> 題</div>
+        <button class="board quiz-start" id="btnQuizStart">開始作答</button>
       </div>
-
-      <!-- 三個選項 -->
-      <div class="choices hidden" id="choices">
-        <button class="board choice" id="choiceA">A</button>
-        <button class="board choice" id="choiceB">B</button>
-        <button class="board choice" id="choiceC">C</button>
-      </div>
-
-      <div class="board quiz-score">答對 <b id="rightText">0</b> 題</div>
-      <button class="board quiz-start" id="btnQuizStart">開始作答</button>
     </section>
 
     <!-- ===== 點名：拍照打卡，記錄時間 ===== -->
@@ -241,13 +330,28 @@
         <p class="landmark-text" id="landmarkText">到校園裡找這五個地標，按右上角拍照！</p>
       </div>
 
-      <!-- 五個地標的收集進度 -->
+      <!-- 五個地標的收集進度：還沒找到是灰色，找到了變彩色 -->
       <div class="landmark-list">
-        <div class="board landmark-item" id="lm0">？？？</div>
-        <div class="board landmark-item" id="lm1">？？？</div>
-        <div class="board landmark-item" id="lm2">？？？</div>
-        <div class="board landmark-item" id="lm3">？？？</div>
-        <div class="board landmark-item" id="lm4">？？？</div>
+        <div class="landmark-item" id="lm0">
+          <img class="lm-icon" src="images/lm0.png" alt="">
+          <span class="lm-name" id="lmName0">？？？</span>
+        </div>
+        <div class="landmark-item" id="lm1">
+          <img class="lm-icon" src="images/lm1.png" alt="">
+          <span class="lm-name" id="lmName1">？？？</span>
+        </div>
+        <div class="landmark-item" id="lm2">
+          <img class="lm-icon" src="images/lm2.png" alt="">
+          <span class="lm-name" id="lmName2">？？？</span>
+        </div>
+        <div class="landmark-item" id="lm3">
+          <img class="lm-icon" src="images/lm3.png" alt="">
+          <span class="lm-name" id="lmName3">？？？</span>
+        </div>
+        <div class="landmark-item" id="lm4">
+          <img class="lm-icon" src="images/lm4.png" alt="">
+          <span class="lm-name" id="lmName4">？？？</span>
+        </div>
       </div>
     </section>
 
@@ -320,6 +424,6 @@
 
   </div>
 
-  <script src="script.js?v=28"></script>
+  <script src="script.js?v=45"></script>
 </body>
 </html>

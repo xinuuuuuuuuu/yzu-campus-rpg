@@ -118,7 +118,8 @@ button.board:active,
 }
 
 .bar {
-  height: 16px;
+  position: relative;        /* 讓「經驗 N%」疊在條子正中間 */
+  height: 18px;
   background: #6b4e14;
   border: 3px solid #1e1a14;
   border-radius: 4px;
@@ -126,7 +127,7 @@ button.board:active,
 }
 
 .fill {
-  width: 20%;
+  width: 0%;
   height: 100%;
   background: #f0c419;
   transition: width 0.5s;
@@ -154,7 +155,7 @@ button.board:active,
 }
 
 .side-btn {
-  text-decoration: none;     /* 「活動」是連結，拿掉底線 */
+  text-decoration: none;     /* 板子如果是連結，拿掉底線 */
   box-sizing: border-box;
   position: relative;
   cursor: pointer;
@@ -186,7 +187,7 @@ button.board:active,
 .sign {
   position: relative;
   width: 49%;
-  height: 150px;
+  height: 136px;             /* 整個路標縮小一點（原本 150） */
   background: none;
   border: none;
   cursor: pointer;
@@ -202,7 +203,7 @@ button.board:active,
   left: 50%;
   bottom: 0;
   width: 30px;
-  height: 140px;
+  height: 126px;
   margin-left: -15px;
   /* 平塗木樁＋兩條直線木紋 */
   background:
@@ -215,16 +216,16 @@ button.board:active,
 /* 箭頭木板 */
 .arrow {
   position: absolute;
-  top: 14px;
-  left: 0;
-  right: 0;
-  height: 92px;
+  top: 12px;
+  left: 5%;                  /* 左右各內縮一點，板子變窄 */
+  right: 5%;
+  height: 80px;
   z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: 28px;
+  font-size: 25px;
   font-weight: 700;
   line-height: 1.1;
   color: #1e1a14;
@@ -245,7 +246,7 @@ button.board:active,
 
 /* 「逛逛校園」的柱子加高，讓學餐板可以釘在上面 */
 .right .post {
-  height: 205px;
+  height: 191px;             /* 跟著路標一起降 14px，學餐、交通板的位置不用動 */
 }
 
 /* 學餐：從柱子頂端往右岔出來的箭頭板 */
@@ -506,7 +507,7 @@ button.board:active,
   background: repeating-conic-gradient(#f6e3b4 0deg 18deg, #d9a96b 18deg 36deg);
   box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35);
   /* 轉的時候：一開始快、最後慢慢停下來 */
-  transition: transform 4s cubic-bezier(0.15, 0.6, 0.2, 1);
+  transition: transform 2.5s cubic-bezier(0.15, 0.6, 0.2, 1);   /* 2.5 秒轉完 */
 }
 
 /* 每一格的店名：從圓心往外排，轉到那一格的中間 */
@@ -969,53 +970,110 @@ button.board:active,
 }
 
 /* ===== 教學大樓：校園問答 ===== */
-.quiz {
+/* ===== 教學大樓選單 ===== */
+.building {
   background: #a3aa52 url("images/bg.jpg") center top / 100% auto no-repeat;
+  padding-top: 90px;
+  box-sizing: border-box;
+}
+
+.building .back {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+}
+
+.building-menu {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 16px;
+  gap: 22px;
+  margin-top: 40px;
+}
+
+.building-btn {
+  width: 70%;
+  padding: 16px 0 12px;
+  font-size: 34px;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.building-sub {
+  margin-top: 4px;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+/* ===== 問答：教室背景 ===== */
+.quiz {
+  overflow: hidden;
+  background: #cfc2ad;
 }
 
 .quiz .back {
   position: absolute;
   top: 16px;
   left: 16px;
+  z-index: 2;
 }
 
-.quiz-title {
-  padding: 8px 22px;
-  font-size: 30px;
-  font-weight: 700;
-  transform: rotate(-2deg);
+/* 教室圖：高度填滿畫面，左右往左挪一點，讓右邊的黑板露出來 */
+.classroom {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  aspect-ratio: 1086 / 1448;   /* 圖片的寬高比 */
+  left: 50%;
+  transform: translateX(-61%);
 }
 
-/* 黑板：深綠色、木頭框、粉筆字 */
-.chalkboard {
-  width: 86%;
-  padding: 16px 14px;
-  background: #2f4a3a;
-  border: 10px solid #9a744b;
-  outline: 4px solid var(--ink);
-  border-radius: 6px;
+.classroom-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 黑板上的字：位置用圖片的百分比，跟著圖一起縮放 */
+.board-text {
+  position: absolute;
+  left: 41%;
+  width: 48%;                /* 右邊停在畫面邊緣前 */
+  top: 35.5%;
+  height: 18%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   text-align: center;
-  color: #f3efe2;
-  box-shadow: 0 5px 0 rgba(43, 33, 24, 0.35);
+  color: #f3efe2;            /* 粉筆白 */
 }
 
 .chalk-small {
   margin: 0;
-  font-size: 20px;
+  font-size: 15px;
   opacity: 0.85;
-  min-height: 26px;
+  min-height: 18px;
 }
 
 .chalk-q {
-  margin: 10px 0;
-  font-size: 28px;
+  margin: 4px 0;
+  font-size: 20px;
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.35;
+}
+
+/* 下面：選項、分數、開始鍵，疊在桌椅上 */
+.quiz-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
 }
 
 /* 三個選項：直的排三塊木板 */
@@ -1034,6 +1092,45 @@ button.board:active,
   padding: 12px;
   font-size: 24px;
   font-weight: 700;
+  /* 字放在木板正中間（換行也一樣） */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.choice.hidden {
+  display: none;             /* 寫在 .choice 後面才蓋得過 display: flex */
+}
+
+/* AI 程式設計、Web 新手村：題目和選項比較長，字小一點、板子寬一點 */
+.quiz.long .chalk-q {
+  overflow-wrap: anywhere;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.quiz.long .choices {
+  width: 92%;
+  gap: 8px;
+}
+
+.quiz.long .choice {
+  overflow-wrap: anywhere;   /* 很長的程式碼也會換行，不會跑出木板 */
+  padding: 8px 10px;
+  font-size: 15px;
+  line-height: 1.3;
+  background: #c9a574;       /* 素色，木紋線才不會劃過字 */
+}
+
+/* 上面那條比較「強」，答對答錯的顏色要再寫一次才蓋得過 */
+.quiz.long .choice.right {
+  background: #7bbf5e;
+}
+
+.quiz.long .choice.wrong {
+  background: #d8483f;
+  color: #fff6e0;
 }
 
 /* 答對變綠、答錯變紅 */
@@ -1047,9 +1144,10 @@ button.board:active,
 }
 
 .quiz-score {
-  padding: 8px 20px;
-  font-size: 22px;
+  padding: 4px 14px;         /* 小一點 */
+  font-size: 17px;
   font-weight: 700;
+  background: #c9a574;       /* 素色，不要木紋線 */
 }
 
 .quiz-start {
@@ -1295,7 +1393,7 @@ button.board:active,
 
 /* ===== 找地標 ===== */
 .landmark {
-  background: #a3aa52 url("images/bg.jpg") center top / 100% auto no-repeat;
+  background: #a3aa52 url("images/landmark-bg.webp") 80% top / cover no-repeat;   /* 往右一點，雕塑才不會被切掉 */
   overflow-y: auto;
   padding: 90px 16px 30px;
   box-sizing: border-box;
@@ -1336,24 +1434,221 @@ button.board:active,
   white-space: pre-line;     /* 文字裡的換行會真的換行 */
 }
 
-/* 五個地標 */
+/* 五個地標：一排貼在畫面最下面，在紅色雕塑下方的草地上 */
 .landmark-list {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 10px;
   display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 16px;
+  justify-content: space-between;
+  align-items: flex-end;
 }
 
 .landmark-item {
-  background: #c9a574;
-  padding: 10px 14px;
-  font-size: 20px;
-  font-weight: 700;
-  text-align: center;
-  color: #7a6448;            /* 還沒找到：淡淡的 */
+  width: 19%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-.landmark-item.found {
-  background: #f3d27a;       /* 找到了：亮黃色 */
+.lm-icon {
+  width: 100%;
+  height: 50px;
+  object-fit: contain;
+  filter: grayscale(1) opacity(0.6);    /* 還沒找到：灰灰的 */
+  transition: filter 0.5s;
+}
+
+.lm-name {
+  margin-top: 2px;
+  padding: 1px 3px;
+  background: #c9a574;
+  border: 2px solid var(--ink);
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  color: #7a6448;
+}
+
+.landmark-item.found .lm-icon {
+  filter: none;              /* 找到了：變彩色 */
+}
+
+.landmark-item.found .lm-name {
+  background: #f3d27a;
   color: var(--ink);
+}
+
+/* 比較矮的手機（例如 iPhone SE）：AI 題目的選項再縮小，才不會蓋到黑板 */
+@media (max-height: 740px) {
+  .quiz-bottom {
+    bottom: 12px;
+    gap: 8px;
+  }
+
+  .quiz.long .choices {
+    width: 96%;
+    gap: 6px;
+  }
+
+  .quiz.long .choice {
+    padding: 5px 8px;
+    font-size: 13px;
+  }
+
+  .quiz.long .chalk-q {
+    font-size: 14px;
+  }
+}
+
+/* ===== Web 新手村：選週 ===== */
+.weeks {
+  overflow-y: auto;          /* 8 週放不下可以往下滑 */
+  padding-bottom: 24px;
+}
+
+.week-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.week-btn {
+  width: 80%;
+  padding: 5px 0 6px;
+  font-size: 20px;
+  background: #c9a574;       /* 素色，木紋線才不會劃過小字 */
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* ===== 小遊戲 ===== */
+.mini-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+/* 狂點的大圓按鈕 */
+.tap-big {
+  display: block;
+  width: 170px;
+  height: 170px;
+  margin: 20px auto;
+  border-radius: 50%;
+  font-size: 44px;
+  font-weight: 700;
+}
+
+.tap-big:active {
+  transform: scale(0.94);
+}
+
+/* 貪吃蛇 */
+.snake-info {
+  margin: 8px 0;
+}
+
+.snake-board {
+  display: grid;
+  grid-template-columns: repeat(15, 1fr);
+  width: 285px;
+  height: 285px;
+  margin: 0 auto;
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  background: #e8d9b0;
+}
+
+.cell.snake {
+  background: #5d9b47;
+  border-radius: 4px;
+}
+
+.cell.head {
+  background: #2f6b2a;
+}
+
+.cell.apple {
+  background: #d8483f;
+  border-radius: 50%;
+}
+
+/* 方向鍵：3×3 的格子，上下左右加中間 */
+.snake-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 64px);
+  grid-template-rows: repeat(3, 50px);
+  gap: 6px;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.pad-btn {
+  font-size: 20px;
+  font-weight: 700;
+  padding: 0;
+  background: #c9a574;
+}
+
+.pad-up { grid-column: 2; grid-row: 1; }
+.pad-left { grid-column: 1; grid-row: 2; }
+.pad-mid { grid-column: 2; grid-row: 2; font-size: 17px; }
+.pad-right { grid-column: 3; grid-row: 2; }
+.pad-down { grid-column: 2; grid-row: 3; }
+
+@media (max-height: 740px) {
+  .snake-board {
+    width: 240px;
+    height: 240px;
+  }
+
+  .snake-pad {
+    grid-template-rows: repeat(3, 44px);
+  }
+}
+
+/* 反應力的大按鈕：等待時紅色、可以按時綠色 */
+.react-big {
+  display: block;
+  width: 80%;
+  height: 200px;
+  margin: 20px auto;
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.react-big.wait {
+  background: #d8483f;
+  color: #fff6e0;
+}
+
+.react-big.go {
+  background: #7bbf5e;
+}
+
+/* 經驗條上的文字 */
+.exp-text {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff6e0;
+  text-shadow: 0 0 2px #1e1a14, 0 0 2px #1e1a14;
 }
