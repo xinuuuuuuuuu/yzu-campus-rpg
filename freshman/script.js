@@ -435,6 +435,7 @@ btnSpin.addEventListener("click", function () {
     let shop = document.getElementById("s" + index).textContent;
     foodResult.textContent = "今天就吃：" + shop + "！";
     spinning = false;
+
   }, 4000);
 });
 

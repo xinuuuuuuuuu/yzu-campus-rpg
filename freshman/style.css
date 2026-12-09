@@ -154,6 +154,8 @@ button.board:active,
 }
 
 .side-btn {
+  text-decoration: none;     /* 「交通」是連結，拿掉底線 */
+  box-sizing: border-box;
   position: relative;
   cursor: pointer;
   display: flex;
@@ -276,6 +278,12 @@ button.board:active,
   background: var(--doodle), var(--wood);   /* 跟其他木板一樣有木紋線 */
   clip-path: polygon(0 6%, 80% 0, 100% 50%, 80% 100%, 2% 94%);   /* 往右的箭頭 */
   transform: rotate(-3deg);
+}
+
+/* 交通：疊在學餐上面一格 */
+.canteen.traffic {
+  top: -106px;
+  text-decoration: none;
 }
 
 .canteen:active {
@@ -1188,4 +1196,35 @@ button.board:active,
 
 .schedule-img.hidden {
   display: none;
+}
+
+/* 路易莎 LINE 點餐按鈕：黑底白字、細細的英文字，像路易莎的招牌 */
+.louisa-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 26px 10px;
+  background: #1d1d1b;
+  border: 3px solid #f5f1e8;
+  outline: 3px solid var(--ink);
+  border-radius: 4px;
+  color: #f5f1e8;
+  text-decoration: none;
+  box-shadow: 0 4px 0 rgba(43, 33, 24, 0.35);
+}
+
+.louisa-btn:active {
+  transform: translateY(3px);
+}
+
+.louisa-en {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 13px;
+  letter-spacing: 4px;
+}
+
+.louisa-zh {
+  margin-top: 2px;
+  font-size: 22px;
+  font-weight: 700;
 }

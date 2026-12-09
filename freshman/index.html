@@ -6,7 +6,7 @@
   <title>元智新生攻略</title>
   <link href="https://fonts.googleapis.com/css2?family=Iansui&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
   <!-- ?v=數字：改版時把數字加 1，瀏覽器就會抓新的檔案，不會用舊的快取 -->
-  <link rel="stylesheet" href="style.css?v=27">
+  <link rel="stylesheet" href="style.css?v=31">
 </head>
 <body>
   <div class="phone">
@@ -89,6 +89,8 @@
       <!-- 下方：兩塊路標 -->
       <div class="signs">
         <!-- 學餐：從「逛逛校園」的柱子往右岔出來的小箭頭板 -->
+        <!-- 交通：學餐上面再一塊小箭頭板，直接打開元智交通網 -->
+        <a class="canteen traffic" href="https://traffic.yzu.edu.tw/" target="_blank"><span>交通</span></a>
         <button class="canteen" id="btnFood"><span>學餐</span></button>
         <button class="sign left" id="btnClass">
           <span class="arrow">教學大樓</span>
@@ -145,6 +147,11 @@
       </div>
 
       <div class="board food-result" id="foodResult">按中間的「轉！」抽一間</div>
+      <!-- 路易莎 LINE 點餐：一直放在轉盤下面 -->
+      <a class="louisa-btn" href="https://miniapp.line.me/1657160334-do4e2V4r" target="_blank">
+        <span class="louisa-en">LOUISA COFFEE</span>
+        <span class="louisa-zh">路易莎 LINE 點餐</span>
+      </a>
     </section>
 
     <!-- ===== 逛逛校園：遇到角色 ===== -->
@@ -263,6 +270,6 @@
 
   </div>
 
-  <script src="script.js?v=22"></script>
+  <script src="script.js?v=25"></script>
 </body>
 </html>
