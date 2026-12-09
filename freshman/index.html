@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>元智新生攻略</title>
+  <link href="https://fonts.googleapis.com/css2?family=Iansui&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+  <!-- ?v=數字：改版時把數字加 1，瀏覽器就會抓新的檔案，不會用舊的快取 -->
+  <link rel="stylesheet" href="style.css?v=24">
+</head>
+<body>
+  <div class="phone">
+
+    <!-- ===== 遊戲起始畫面：選角色、取名字 ===== -->
+    <section class="screen start" id="start">
+      <div class="board start-title">
+        <span class="y">Y</span><span class="z">Z</span><span class="u">U</span> 校園冒險
+      </div>
+
+      <div class="board start-panel">
+        <p class="panel-head">選擇你的角色</p>
+
+        <!-- 分頁：男／女／其他 -->
+        <div class="tabs">
+          <button class="board tab picked" id="tab-m" onclick="showGroup('m')">男生</button>
+          <button class="board tab" id="tab-f" onclick="showGroup('f')">女生</button>
+          <button class="board tab" id="tab-o" onclick="showGroup('o')">其他</button>
+        </div>
+
+        <div class="group" id="group-m">
+          <button class="board pick" id="pick-m1" onclick="pickRole('m1')"><img src="images/p-m1.png" alt="黑外套男生"></button>
+          <button class="board pick" id="pick-m2" onclick="pickRole('m2')"><img src="images/p-m2.png" alt="毛帽男生"></button>
+          <button class="board pick" id="pick-m3" onclick="pickRole('m3')"><img src="images/p-m3.png" alt="墨鏡男生"></button>
+        </div>
+        <div class="group hidden" id="group-f">
+          <button class="board pick" id="pick-f0" onclick="pickRole('f0')"><img src="images/p-f0.png" alt="帽T女生"></button>
+          <button class="board pick" id="pick-f1" onclick="pickRole('f1')"><img src="images/p-f1.png" alt="捲髮女生"></button>
+          <button class="board pick" id="pick-f2" onclick="pickRole('f2')"><img src="images/p-f2.png" alt="馬尾女生"></button>
+        </div>
+        <div class="group hidden" id="group-o">
+          <button class="board pick" id="pick-o1" onclick="pickRole('o1')"><img src="images/p-o1.png" alt="流浪漢"></button>
+          <button class="board pick" id="pick-o2" onclick="pickRole('o2')"><img src="images/p-o2.png" alt="蟑螂"></button>
+          <button class="board pick" id="pick-o3" onclick="pickRole('o3')"><img src="images/p-o3.png" alt="橘貓"></button>
+        </div>
+
+        <!-- 名字 -->
+        <label class="name-row">名字：<input type="text" id="nameInput" maxlength="8" placeholder="輸入你的名字"></label>
+      </div>
+
+      <button class="board start-btn" id="btnStart">開始遊戲</button>
+      <p class="start-tip hidden" id="startTip">先選一個角色喔！</p>
+    </section>
+
+    <!-- ===== 主畫面：YZU 字牌前 ===== -->
+    <section class="screen hidden" id="home">
+
+      <!-- 點地圖時出現的小圈圈 -->
+      <div class="marker hidden" id="marker"></div>
+
+      <!-- 主角（放在木板前面，木板會蓋在她上面） -->
+      <div class="girl-wrap" id="girlWrap"><img class="girl" id="girl" src="images/p-f0.png" alt="主角"></div>
+
+      <!-- YZU 字牌（從背景剪下來疊在上面）：主角走到字牌後面時會被它擋住 -->
+      <div class="sign-box"><img class="yzu-sign" src="images/sign.png" alt=""></div>
+
+      <!-- 左上：身分板子 -->
+      <div class="board status">
+        <div class="avatar"><img id="avatarImg" src="images/a-f0.png" alt="頭像"></div>
+        <div class="info">
+          <p class="name" id="playerName">Molly</p>
+          <p class="title">Lv.1 大一新生</p>
+          <div class="bar"><div class="fill" id="fill"></div></div>
+        </div>
+      </div>
+
+      <!-- 左邊：吊著的圖鑑板 -->
+      <div class="side">
+        <button class="board side-btn" id="btnBook">
+          圖鑑
+        </button>
+        <button class="board side-btn" id="btnSetting">
+          設定
+        </button>
+      </div>
+
+      <!-- 下方：兩塊路標 -->
+      <div class="signs">
+        <!-- 學餐：從「逛逛校園」的柱子往右岔出來的小箭頭板 -->
+        <button class="canteen" id="btnFood"><span>學餐</span></button>
+        <button class="sign left" id="btnClass">
+          <span class="arrow">教學大樓</span>
+          <span class="post"></span>
+        </button>
+        <button class="sign right" id="btnWalk">
+          <span class="arrow">逛逛校園</span>
+          <span class="post"></span>
+        </button>
+      </div>
+
+      <!-- 最下方：遊戲名稱 -->
+      <div class="board banner">
+        <span class="y">Y</span><span class="z">Z</span><span class="u">U</span> 校園冒險
+      </div>
+
+      <!-- 小提示板 -->
+      <div class="board toast hidden" id="toast">
+        <p id="toastText"></p>
+      </div>
+    </section>
+
+    <!-- ===== 學餐：圓盤抽籤 ===== -->
+    <section class="screen food hidden" id="food">
+      <button class="board back" id="btnFoodBack">返回</button>
+      <div class="board food-title">今天吃什麼？</div>
+
+      <div class="wheel-wrap">
+        <div class="pointer"></div>
+        <!-- 轉盤：20 格，每格 18 度，從正上方順時針排 -->
+        <div class="wheel" id="wheel">
+          <span class="slice" id="s0" style="transform: rotate(-81deg);">路易莎</span>
+          <span class="slice" id="s1" style="transform: rotate(-63deg);">小紅屋</span>
+          <span class="slice" id="s2" style="transform: rotate(-45deg);">安南屋</span>
+          <span class="slice" id="s3" style="transform: rotate(-27deg);">八國chill一夏</span>
+          <span class="slice" id="s4" style="transform: rotate(-9deg);">教職員餐廳</span>
+          <span class="slice" id="s5" style="transform: rotate(9deg);">麥味登</span>
+          <span class="slice" id="s6" style="transform: rotate(27deg);">天和書局</span>
+          <span class="slice" id="s7" style="transform: rotate(45deg);">木筷子</span>
+          <span class="slice" id="s8" style="transform: rotate(63deg);">自助餐</span>
+          <span class="slice" id="s9" style="transform: rotate(81deg);">仙桃總部</span>
+          <span class="slice" id="s10" style="transform: rotate(99deg);">冰窖</span>
+          <span class="slice" id="s11" style="transform: rotate(117deg);">陶邑</span>
+          <span class="slice" id="s12" style="transform: rotate(135deg);">美而美</span>
+          <span class="slice" id="s13" style="transform: rotate(153deg);">好食廚房</span>
+          <span class="slice" id="s14" style="transform: rotate(171deg);">滷味</span>
+          <span class="slice" id="s15" style="transform: rotate(189deg);">美味城</span>
+          <span class="slice" id="s16" style="transform: rotate(207deg);">炸雞大獅</span>
+          <span class="slice" id="s17" style="transform: rotate(225deg);">丼滋丼</span>
+          <span class="slice" id="s18" style="transform: rotate(243deg);">oh 莫！韓式料理</span>
+          <span class="slice" id="s19" style="transform: rotate(261deg);">鋒哥麵飯館</span>
+        </div>
+        <button class="board spin" id="btnSpin">轉！</button>
+      </div>
+
+      <div class="board food-result" id="foodResult">按中間的「轉！」抽一間</div>
+    </section>
+
+    <!-- ===== 逛逛校園：遇到角色 ===== -->
+    <section class="screen meet hidden" id="meet">
+      <button class="board back" id="btnMeetBack">返回</button>
+      <!-- 右上角：角色稱號 -->
+      <div class="board title-tag"><span id="titleText">熱舞社學姊</span></div>
+      <img class="card-img" id="cardImg" src="images/c1-full.jpg" alt="遇到的角色">
+      <div class="board ask">
+        <p>在校園裡遇到了一個人……</p>
+        <p class="ask-q">要攻略嗎？</p>
+        <div class="ask-btns">
+          <button class="board yes" id="btnYes">是</button>
+          <button class="board no" id="btnNo">否</button>
+        </div>
+      </div>
+
+      <!-- 按太多次「否」的提醒 -->
+      <div class="board toast picky hidden" id="picky">
+        <p>按太多次了喔！</p>
+        <p>那麼挑～</p>
+      </div>
+    </section>
+
+
+    <!-- ===== 教學大樓：校園問答 ===== -->
+    <section class="screen quiz hidden" id="quiz">
+      <button class="board back" id="btnQuizBack">返回</button>
+      <div class="board quiz-title">元智校園問答</div>
+
+      <!-- 黑板：題目寫在這裡 -->
+      <div class="chalkboard">
+        <p class="chalk-small" id="quizNo">第 1 題</p>
+        <p class="chalk-q" id="quizQ">準備好了嗎？</p>
+        <p class="chalk-small" id="quizHint"></p>
+      </div>
+
+      <!-- 三個選項 -->
+      <div class="choices hidden" id="choices">
+        <button class="board choice" id="choiceA">A</button>
+        <button class="board choice" id="choiceB">B</button>
+        <button class="board choice" id="choiceC">C</button>
+      </div>
+
+      <div class="board quiz-score">答對 <b id="rightText">0</b> 題</div>
+      <button class="board quiz-start" id="btnQuizStart">開始作答</button>
+    </section>
+
+    <!-- ===== 攻略畫面：主角背影 + 角色面對面 ===== -->
+    <section class="screen date hidden" id="date">
+      <button class="board back" id="btnDateBack">返回</button>
+      <!-- 攻略場景：每位角色一張，人已經畫在背景裡 -->
+      <div class="scene">
+        <img class="date-bg" id="dateImg" src="images/s1.webp" alt="攻略的角色">
+      </div>
+      <img class="date-me" id="meBack" src="images/b-f0.png" alt="主角的背影">
+
+      <!-- 左上角：好感度、受挫度 -->
+      <div class="bars">
+        <div class="bar-row">
+          <span class="badge love">好</span>
+          <div class="bar-box">
+            <p class="bar-label">好感度 <span id="loveText">0</span>%</p>
+            <div class="bar"><div class="bar-fill love-fill" id="loveFill"></div></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="badge sad">挫</span>
+          <div class="bar-box">
+            <p class="bar-label">受挫度 <span id="sadText">0</span>%</p>
+            <div class="bar"><div class="bar-fill sad-fill" id="sadFill"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 下面：對話框 -->
+      <div class="talk" id="talk">
+        <div class="board talk-name" id="talkName">熱舞社學姊</div>
+        <p class="talk-text" id="talkText"></p>
+      </div>
+    </section>
+
+    <!-- ===== 圖鑑畫面 ===== -->
+    <section class="screen book hidden" id="book">
+      <button class="board back" id="btnBack">返回</button>
+      <div class="board plank"><h1>圖 鑑</h1></div>
+
+      <div class="grid">
+        <div class="board card"><span>？</span><p>未解鎖</p></div>
+        <div class="board card"><span>？</span><p>未解鎖</p></div>
+        <div class="board card"><span>？</span><p>未解鎖</p></div>
+        <div class="board card"><span>？</span><p>未解鎖</p></div>
+        <div class="board card"><span>？</span><p>未解鎖</p></div>
+        <div class="board card"><span>？</span><p>未解鎖</p></div>
+      </div>
+      <p class="tip">去攻略校園，解鎖更多圖鑑吧！</p>
+    </section>
+
+  </div>
+
+  <script src="script.js?v=19"></script>
+</body>
+</html>

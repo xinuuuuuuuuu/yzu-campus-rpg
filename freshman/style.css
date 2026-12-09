@@ -1,0 +1,1049 @@
+/* ===== 基本設定 ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #2f3b25;
+  font-family: "Iansui", "LXGW WenKai TC", "DFKai-SB", "標楷體", cursive;  /* 芫荽：手寫字 */
+  display: flex;
+  justify-content: center;
+}
+
+/* 手機直式畫面 */
+.phone {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+}
+
+.hidden,
+.screen.hidden {
+  display: none;   /* 寫兩個，確保畫面（.screen）也一定藏得起來 */
+}
+
+/* ===== 主畫面：YZU 字牌草地背景 ===== */
+#home {
+  /* 背景圖寬度貼齊畫面、從上往下放；比較高的螢幕底下用草地綠補滿 */
+  background: #a3aa52 url("images/bg.jpg") center top / 100% auto no-repeat;
+}
+
+/* ===== 木頭板子（共用）：手繪塗鴉風 =====
+   平平的咖啡色 + 粗黑框 + 幾條短短的木紋線 + 一個橢圓木節 */
+:root {
+  --ink: #2b2118;                 /* 線條顏色 */
+  --line: #5e4329;                /* 木紋線顏色 */
+  --doodle:
+    radial-gradient(ellipse 15px 6px at 82% 70%, transparent 55%, var(--line) 58% 75%, transparent 78%),
+    radial-gradient(ellipse 30px 11px at 82% 70%, transparent 74%, var(--line) 77% 88%, transparent 91%),
+    linear-gradient(var(--line), var(--line)) 10% 26% / 38% 3px no-repeat,
+    linear-gradient(var(--line), var(--line)) 75% 18% / 22% 3px no-repeat,
+    linear-gradient(var(--line), var(--line)) 22% 74% / 30% 3px no-repeat,
+    linear-gradient(var(--line), var(--line)) 55% 48% / 18% 3px no-repeat;
+  --wood: #9a744b;
+}
+
+.board {
+  background: var(--doodle), var(--wood);
+  border: 4px solid var(--ink);
+  border-radius: 6px 10px 5px 9px;       /* 四個角不一樣，像手畫的 */
+  box-shadow: 0 4px 0 rgba(43, 33, 24, 0.35);
+  color: var(--ink);
+  font-family: inherit;
+}
+
+button.board {
+  cursor: pointer;
+}
+
+button.board:active,
+.sign:active {
+  transform: translateY(3px) scale(0.97);
+}
+
+/* 左上：身分板子 */
+.status {
+  position: absolute;
+  top: 14px;
+  left: 8px;
+  width: 58%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  z-index: 5;
+}
+
+.avatar {
+  width: 70px;
+  height: 70px;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: repeating-linear-gradient(#e4e4e4 0 6px, #a9a9a9 6px 9px);
+  border: 4px solid #1e1a14;
+  border-radius: 6px;
+}
+
+.avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.info {
+  flex: 1;
+  text-align: center;
+}
+
+.name {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.bar {
+  height: 16px;
+  background: #6b4e14;
+  border: 3px solid #1e1a14;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.fill {
+  width: 20%;
+  height: 100%;
+  background: #f0c419;
+  transition: width 0.5s;
+}
+
+/* 吊著的板子：用 ::before 畫兩條繩子 */
+.side-btn::before {
+  content: "";
+  position: absolute;
+  top: -24px;
+  left: 18%;
+  right: 18%;
+  height: 20px;
+  border-left: 4px dashed #d9b77a;
+  border-right: 4px dashed #d9b77a;
+}
+
+/* 左邊一串功能板 */
+.side {
+  position: absolute;
+  z-index: 5;
+  top: 138px;
+  left: 0;
+  width: 66px;
+}
+
+.side-btn {
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 66px;
+  height: 66px;
+  margin-bottom: 16px;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 700;
+  border-left: none;
+  border-radius: 0 10px 10px 0;
+}
+
+/* ===== 下方路標 ===== */
+.signs {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 62px;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 8px;
+  z-index: 5;
+}
+
+.sign {
+  position: relative;
+  width: 49%;
+  height: 150px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  /* 用四個陰影替箭頭描上黑色外框 */
+  filter: drop-shadow(3px 0 0 #1e1a14) drop-shadow(-3px 0 0 #1e1a14)
+          drop-shadow(0 3px 0 #1e1a14) drop-shadow(0 -3px 0 #1e1a14);
+}
+
+/* 木樁 */
+.post {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 30px;
+  height: 140px;
+  margin-left: -15px;
+  /* 平塗木樁＋兩條直線木紋 */
+  background:
+    linear-gradient(var(--line), var(--line)) 35% 20% / 3px 40% no-repeat,
+    linear-gradient(var(--line), var(--line)) 65% 60% / 3px 30% no-repeat,
+    #8a663f;
+  z-index: 0;
+}
+
+/* 箭頭木板 */
+.arrow {
+  position: absolute;
+  top: 14px;
+  left: 0;
+  right: 0;
+  height: 92px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #1e1a14;
+  background: var(--doodle), var(--wood);
+}
+
+.left .arrow {
+  clip-path: polygon(16% 0, 100% 4%, 98% 96%, 16% 100%, 0 50%);
+  padding-left: 14px;
+  transform: rotate(-2deg);
+}
+
+.right .arrow {
+  clip-path: polygon(0 4%, 84% 0, 100% 50%, 84% 100%, 2% 96%);
+  padding-right: 14px;
+  transform: rotate(2deg);
+}
+
+/* 「逛逛校園」的柱子加高，讓學餐板可以釘在上面 */
+.right .post {
+  height: 205px;
+}
+
+/* 學餐：從柱子頂端往右岔出來的箭頭板 */
+.canteen {
+  position: absolute;
+  top: -52px;
+  left: calc(75.5% - 10px);   /* 板子的左端釘在柱子中間 */
+  width: 104px;
+  height: 50px;
+  background: none;
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+  z-index: 1;
+  /* 跟大路標一樣，用四個陰影描黑框 */
+  filter: drop-shadow(3px 0 0 #1e1a14) drop-shadow(-3px 0 0 #1e1a14)
+          drop-shadow(0 3px 0 #1e1a14) drop-shadow(0 -3px 0 #1e1a14);
+}
+
+.canteen span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding-right: 14px;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--doodle), var(--wood);   /* 跟其他木板一樣有木紋線 */
+  clip-path: polygon(0 6%, 80% 0, 100% 50%, 80% 100%, 2% 94%);   /* 往右的箭頭 */
+  transform: rotate(-3deg);
+}
+
+.canteen:active {
+  transform: translateY(3px) scale(0.97);
+}
+
+/* 最下方的遊戲名稱板 */
+.banner {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 8px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: 700;
+  z-index: 5;
+}
+
+.banner span {
+  font-family: inherit;
+  font-size: 34px;
+  -webkit-text-stroke: 4px #1e1a14;
+  paint-order: stroke fill;   /* 先畫黑邊再畫顏色，字才不會被黑邊蓋掉 */
+}
+
+.banner .y { color: #ff5a5f; }
+.banner .z { color: #3d7bff; }
+.banner .u { color: #ffc83d; margin-right: 8px; }
+
+/* ===== 提示板 ===== */
+.toast {
+  position: absolute;
+  z-index: 10;
+  top: 42%;
+  left: 50%;
+  width: 70%;
+  margin-left: -35%;
+  padding: 18px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* ===== 遊戲起始畫面 ===== */
+.start {
+  background: #8fc4e8 url("images/start-bg.webp") center top / cover no-repeat;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 0 12px 24px;
+}
+
+.start-title {
+  position: absolute;
+  top: 28px;
+  left: 50%;
+  width: 82%;
+  margin-left: -41%;
+  padding: 10px;
+  text-align: center;
+  font-size: 30px;
+  font-weight: 700;
+  transform: rotate(-2deg);
+}
+
+.start-title span {
+  font-size: 40px;
+  -webkit-text-stroke: 4px var(--ink);
+  paint-order: stroke fill;
+}
+
+.start-title .y { color: #ff5a5f; }
+.start-title .z { color: #3d7bff; }
+.start-title .u { color: #ffc83d; margin-right: 6px; }
+
+.start-panel {
+  width: 100%;
+  padding: 12px;
+  background: rgba(154, 116, 75, 0.6);   /* 半透明木頭：看得到後面的大樓 */
+  text-align: center;
+}
+
+.panel-head {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+/* 男／女／其他 分頁 */
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.tab {
+  width: 84px;
+  height: 40px;
+  background: rgba(184, 145, 95, 0.7);
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* 被選到的分頁、角色：變亮黃色 */
+.tab.picked,
+.pick.picked {
+  background: rgba(243, 210, 122, 0.85);
+}
+
+.group {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.group.hidden {
+  display: none;
+}
+
+/* 每一個可以選的角色 */
+.pick {
+  width: 30%;
+  height: 150px;
+  padding: 6px;
+  background: rgba(201, 166, 116, 0.55);
+  cursor: pointer;
+}
+
+.pick img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.pick.picked {
+  transform: translateY(-6px);
+}
+
+.name-row {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.name-row input {
+  width: 60%;
+  padding: 6px 10px;
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  background: rgba(255, 246, 224, 0.85);
+  font-family: inherit;
+  font-size: 20px;
+}
+
+.start-btn {
+  width: 60%;
+  height: 56px;
+  background: var(--wood);
+  font-size: 28px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.start-tip {
+  position: absolute;
+  bottom: 90px;
+  padding: 4px 12px;
+  border-radius: 6px;
+  background: rgba(43, 33, 24, 0.85);
+  color: #fff;
+  font-size: 18px;
+}
+
+/* ===== 學餐：圓盤抽籤 ===== */
+.food {
+  background: #a3aa52 url("images/bg.jpg") center top / 100% auto no-repeat;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.food .back {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+}
+
+.food-title {
+  padding: 8px 22px;
+  background: var(--wood);
+  font-size: 32px;
+  font-weight: 700;
+  transform: rotate(-2deg);
+}
+
+.wheel-wrap {
+  position: relative;
+  width: min(97vw, 446px);    /* 幾乎跟畫面一樣寬 */
+  aspect-ratio: 1 / 1;
+}
+
+/* 轉盤本體：用 repeating-conic-gradient 畫出 20 格交錯的顏色 */
+.wheel {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 6px solid var(--ink);
+  background: repeating-conic-gradient(#f6e3b4 0deg 18deg, #d9a96b 18deg 36deg);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35);
+  /* 轉的時候：一開始快、最後慢慢停下來 */
+  transition: transform 4s cubic-bezier(0.15, 0.6, 0.2, 1);
+}
+
+/* 每一格的店名：從圓心往外排，轉到那一格的中間 */
+.slice {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 50%;
+  height: 20px;
+  margin-top: -10px;
+  padding-right: 10px;
+  transform-origin: 0 50%;
+  text-align: right;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* 上方的指針（倒三角形） */
+.pointer {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  margin-left: -16px;
+  z-index: 2;
+  border-left: 16px solid transparent;
+  border-right: 16px solid transparent;
+  border-top: 30px solid #c0392b;
+  filter: drop-shadow(0 -2px 0 var(--ink));
+}
+
+/* 中間的「轉！」按鈕 */
+.spin {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 84px;
+  height: 84px;
+  margin: -42px 0 0 -42px;
+  border-radius: 50%;
+  background: var(--wood);
+  font-size: 26px;
+  font-weight: 700;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.food-result {
+  min-width: 70%;
+  padding: 10px 16px;
+  background: var(--wood);
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* ===== 逛逛校園：遇到角色 ===== */
+.meet {
+  background: #6b5236;
+  overflow: hidden;
+}
+
+.meet .back {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 2;
+}
+
+/* 右上角的稱號板 */
+.title-tag {
+  position: absolute;
+  top: calc(11% - 30px);    /* 角色卡上緣大約在畫面 11% 的地方，稱號板壓在卡片右上角 */
+  right: 14px;
+  z-index: 2;
+  padding: 8px 20px;
+  background: var(--wood);
+  font-size: 32px;
+  font-weight: 700;
+  transform: rotate(2deg);
+}
+
+/* 角色卡：擴成手機直式的圖，鋪滿整個畫面 */
+.card-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* 每換一張就從旁邊滑進來 */
+.slide-in {
+  animation: slideIn 0.35s ease-out;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(60px); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+
+/* 問題板 */
+.ask {
+  position: absolute;
+  left: 5%;
+  bottom: 24px;
+  z-index: 2;
+  width: 90%;
+  padding: 12px;
+  text-align: center;
+  font-size: 18px;
+}
+
+.ask-q {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 4px 0 10px;
+}
+
+.ask-btns {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+}
+
+.yes,
+.no {
+  width: 96px;
+  height: 52px;
+  font-size: 26px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* 字比較多的板子用素面木頭，木紋線才不會劃過字 */
+.ask,
+.yes,
+.no {
+  background: var(--wood);
+}
+
+.yes { color: #2f7d32; }
+.no  { color: #b23a2e; }
+
+/* 「那麼挑」提醒：跳出來時抖一下 */
+.picky {
+  background: var(--wood);
+  font-size: 28px;
+  animation: shake 0.4s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: rotate(0); }
+  25%      { transform: rotate(-4deg); }
+  75%      { transform: rotate(4deg); }
+}
+
+/* ===== 圖鑑畫面 ===== */
+.book {
+  background-color: #4b6a32;
+  padding: 20px 16px;
+}
+
+.back {
+  width: 84px;
+  height: 50px;
+  font-size: 22px;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.plank {
+  margin: 16px auto 20px;
+  width: 80%;
+  padding: 10px;
+  text-align: center;
+  transform: rotate(-1deg);
+}
+
+.plank h1 {
+  font-size: 44px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+}
+
+.card {
+  height: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.card span {
+  font-size: 40px;
+}
+
+.tip {
+  margin-top: 24px;
+  text-align: center;
+  color: #f5ecd0;
+  font-size: 18px;
+}
+
+/* ===== 疊在背景上的 YZU 字牌 =====
+   .sign-box 跟背景圖一樣大（寬貼齊畫面、比例 1086:2352），
+   字牌就能用百分比放在跟背景完全一樣的位置 */
+.sign-box {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 1086 / 2352;
+  z-index: 3;
+  pointer-events: none;     /* 不擋住點擊 */
+}
+
+.yzu-sign {
+  position: absolute;
+  left: 12.89%;             /* 140 / 1086 */
+  top: 37.41%;              /*  880 / 2352 */
+  width: 74.59%;            /* 810 / 1086 */
+}
+
+/* ===== 主角 ===== */
+.girl-wrap {
+  position: absolute;
+  pointer-events: none;     /* 點到她身上也算點地圖 */
+  left: calc(50% - 55px);     /* 一開始站在正中間（寬度的一半是 55px） */
+  top: calc(100% - 440px);
+  width: 110px;
+  z-index: 4;               /* 在字牌前面 */
+  /* 位置改變時慢慢移過去 = 走路 */
+  transition: left 0.9s ease-in-out, top 0.9s ease-in-out;
+}
+
+.girl {
+  display: block;
+  width: 110px;
+  height: 220px;
+  object-fit: contain;          /* 每個角色比例不同，都縮進 110×220 的框裡 */
+  object-position: center bottom;  /* 腳對齊框的底部 */
+  animation: breathe 1.2s ease-in-out infinite alternate;  /* 輕輕上下的待機動作 */
+}
+
+/* 走路中：跳快一點 */
+.walking .girl {
+  animation: walk 0.15s ease-in-out infinite alternate;
+}
+
+/* 走到字牌後面：排在字牌底下 */
+.behind {
+  z-index: 2;
+}
+
+/* 往左走時把圖翻過來 */
+.face-left {
+  transform: scaleX(-1);
+}
+
+@keyframes breathe {
+  0%   { margin-top: 0; }
+  100% { margin-top: -4px; }
+}
+
+@keyframes walk {
+  0%   { margin-top: 0; }
+  100% { margin-top: -8px; }
+}
+
+/* 點地圖時的小圈圈 */
+.marker {
+  position: absolute;
+  width: 36px;
+  height: 18px;
+  margin: -9px 0 0 -18px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  z-index: 1;
+  pointer-events: none;
+  animation: pop 0.6s ease-out;
+}
+
+@keyframes pop {
+  0%   { transform: scale(0.3); opacity: 1; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+/* ===== 攻略畫面 ===== */
+.date {
+  background: #6b5236;
+  overflow: hidden;
+}
+
+.date .back {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 5;
+}
+
+/* 背景畫框：佔滿對話框上面的空間（不管手機多高，都不會被對話框擋到） */
+.scene {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 250px;             /* = 對話框的高度 */
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* 場景圖：鋪滿對話框上面的空間，整張往上移一點（天空切掉一些） */
+.date-bg {
+  position: absolute;
+  top: -5%;
+  left: 0;
+  width: 100%;
+  height: 105%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* 阿吉的場景：貓躺得比較低，再往上移多一點 */
+.date-bg.cat-scene {
+  top: -18%;
+  height: 118%;
+}
+
+/* 學霸學長的場景：也往上移多一點 */
+.date-bg.nerd-scene {
+  top: -12%;
+  height: 112%;
+}
+
+/* 主角：全黑背影，靠左、在角色前面 */
+.date-me {
+  position: absolute;
+  left: -6px;
+  bottom: 276px;             /* 站在名字板上面，上半身整個露出來 */
+  width: 28%;                /* 小小的在左下角，不會擋到右邊的角色 */
+  z-index: 2;
+  /* brightness(0) = 全部變黑；再加一圈淺色描邊，才看得出輪廓 */
+  filter: brightness(0) drop-shadow(2px 0 0 #f3e6c8) drop-shadow(-2px 0 0 #f3e6c8) drop-shadow(0 -2px 0 #f3e6c8);
+}
+
+/* 左上角的兩條數值 */
+.bars {
+  position: absolute;
+  top: 14px;
+  left: 10px;
+  z-index: 3;
+}
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+/* 圓形徽章 */
+.badge {
+  width: 52px;
+  height: 52px;
+  border: 4px solid var(--ink);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: 700;
+  color: #fff6e0;
+  position: relative;
+  z-index: 1;
+}
+
+.badge.love {
+  background: #d8483f;
+}
+
+.badge.sad {
+  background: #5aa04c;
+}
+
+.bar-box {
+  margin-left: -8px;         /* 條子塞在徽章後面 */
+}
+
+.bar-label {
+  margin: 0 0 2px 14px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff6e0;
+  -webkit-text-stroke: 4px var(--ink);
+  paint-order: stroke fill;
+}
+
+.bar {
+  width: 160px;
+  height: 18px;
+  background: var(--ink);
+  border: 3px solid #d9d2c4;
+  border-left: none;
+}
+
+.bar-fill {
+  height: 100%;
+  width: 0%;
+  transition: width 0.5s;    /* 數值變化時慢慢長 */
+}
+
+.love-fill {
+  background: #d8483f;
+}
+
+.sad-fill {
+  background: #5aa04c;
+}
+
+/* 下面的對話框 */
+.talk {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 250px;
+  z-index: 4;
+  background: #c9a574;
+  border-top: 5px solid var(--ink);
+  padding: 46px 22px 0;
+}
+
+/* 說話的人名字：壓在對話框左上角 */
+.talk-name {
+  position: absolute;
+  top: -34px;
+  left: 14px;
+  padding: 8px 24px;
+  font-size: 28px;
+  font-weight: 700;
+  background: #d6b583;
+}
+
+.talk-text {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.5;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* ===== 教學大樓：校園問答 ===== */
+.quiz {
+  background: #a3aa52 url("images/bg.jpg") center top / 100% auto no-repeat;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.quiz .back {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+}
+
+.quiz-title {
+  padding: 8px 22px;
+  font-size: 30px;
+  font-weight: 700;
+  transform: rotate(-2deg);
+}
+
+/* 黑板：深綠色、木頭框、粉筆字 */
+.chalkboard {
+  width: 86%;
+  padding: 16px 14px;
+  background: #2f4a3a;
+  border: 10px solid #9a744b;
+  outline: 4px solid var(--ink);
+  border-radius: 6px;
+  text-align: center;
+  color: #f3efe2;
+  box-shadow: 0 5px 0 rgba(43, 33, 24, 0.35);
+}
+
+.chalk-small {
+  margin: 0;
+  font-size: 20px;
+  opacity: 0.85;
+  min-height: 26px;
+}
+
+.chalk-q {
+  margin: 10px 0;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* 三個選項：直的排三塊木板 */
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 80%;
+}
+
+.choices.hidden {
+  display: none;             /* 寫在 .choices 後面才蓋得過 display: flex */
+}
+
+.choice {
+  padding: 12px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* 答對變綠、答錯變紅 */
+.choice.right {
+  background: #7bbf5e;
+}
+
+.choice.wrong {
+  background: #d8483f;
+  color: #fff6e0;
+}
+
+.quiz-score {
+  padding: 8px 20px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.quiz-start {
+  padding: 10px 28px;
+  font-size: 26px;
+  font-weight: 700;
+}
