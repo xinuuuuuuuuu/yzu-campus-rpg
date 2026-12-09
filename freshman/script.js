@@ -252,14 +252,29 @@ function nextPerson() {
   }
 }
 
-// 點「逛逛校園」：進入相遇畫面
+// 點「逛逛校園」：打開像素校園地圖
+let campus = document.getElementById("campus");
+let campusFrame = document.getElementById("campusFrame");
+let btnCampusBack = document.getElementById("btnCampusBack");
+
 btnWalk.addEventListener("click", function () {
   home.classList.add("hidden");
+
+  // 像素校園地圖先留著，暫時不顯示：
+  // campus.classList.remove("hidden");
+  // campusFrame.src = "campus/index.html";
+
   meet.classList.remove("hidden");
   if (!canMeet(who)) {
     nextPerson();
   }
   showPerson();
+});
+
+// 從校園地圖返回主畫面
+btnCampusBack.addEventListener("click", function () {
+  campus.classList.add("hidden");
+  home.classList.remove("hidden");
 });
 
 // 按了幾次「否」

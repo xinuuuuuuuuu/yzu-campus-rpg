@@ -154,7 +154,7 @@ button.board:active,
 }
 
 .side-btn {
-  text-decoration: none;     /* 「交通」是連結，拿掉底線 */
+  text-decoration: none;     /* 「活動」是連結，拿掉底線 */
   box-sizing: border-box;
   position: relative;
   cursor: pointer;
@@ -260,6 +260,7 @@ button.board:active,
   font-family: inherit;
   cursor: pointer;
   z-index: 1;
+  pointer-events: none;      /* 外面的方框不算，只有箭頭本身（下面的 span）點得到 */
   /* 跟大路標一樣，用四個陰影描黑框 */
   filter: drop-shadow(3px 0 0 #1e1a14) drop-shadow(-3px 0 0 #1e1a14)
           drop-shadow(0 3px 0 #1e1a14) drop-shadow(0 -3px 0 #1e1a14);
@@ -277,6 +278,7 @@ button.board:active,
   color: var(--ink);
   background: var(--doodle), var(--wood);   /* 跟其他木板一樣有木紋線 */
   clip-path: polygon(0 6%, 80% 0, 100% 50%, 80% 100%, 2% 94%);   /* 往右的箭頭 */
+  pointer-events: auto;      /* 只有箭頭形狀裡面點得到，旁邊空白處點了不會跳走 */
   transform: rotate(-3deg);
 }
 
@@ -1268,4 +1270,25 @@ button.board:active,
   margin-top: 2px;
   font-size: 19px;
   font-weight: 700;
+}
+
+/* ===== 逛逛校園：同學做的像素校園地圖 ===== */
+.campus {
+  background: #2c3e50;
+}
+
+.campus-frame {
+  position: absolute;
+  top: 64px;                 /* 上面留一條給返回鍵 */
+  left: 0;
+  width: 100%;
+  height: calc(100% - 64px);
+  border: none;
+}
+
+.campus .back {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  z-index: 5;
 }

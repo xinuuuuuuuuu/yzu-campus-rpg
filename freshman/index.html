@@ -6,7 +6,7 @@
   <title>元智新生攻略</title>
   <link href="https://fonts.googleapis.com/css2?family=Iansui&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
   <!-- ?v=數字：改版時把數字加 1，瀏覽器就會抓新的檔案，不會用舊的快取 -->
-  <link rel="stylesheet" href="style.css?v=32">
+  <link rel="stylesheet" href="style.css?v=36">
 </head>
 <body>
   <div class="phone">
@@ -81,6 +81,10 @@
         <button class="board side-btn" id="btnAttend">
           點名
         </button>
+        <!-- 活動：直接打開學校官網的「活動與演講」 -->
+        <a class="board side-btn" href="https://www.yzu.edu.tw/index.php/tw/news-tw/activity-tw" target="_blank">
+          活動
+        </a>
         <button class="board side-btn" id="btnSetting">
           設定
         </button>
@@ -162,6 +166,12 @@
     </section>
 
     <!-- ===== 逛逛校園：遇到角色 ===== -->
+    <!-- 逛逛校園：放同學做的像素校園地圖（檔案在 campus 資料夾） -->
+    <section class="screen campus hidden" id="campus">
+      <button class="board back" id="btnCampusBack">返回</button>
+      <iframe class="campus-frame" id="campusFrame" title="像素校園地圖"></iframe>
+    </section>
+
     <section class="screen meet hidden" id="meet">
       <button class="board back" id="btnMeetBack">返回</button>
       <!-- 右上角：角色稱號 -->
@@ -277,6 +287,6 @@
 
   </div>
 
-  <script src="script.js?v=25"></script>
+  <script src="script.js?v=27"></script>
 </body>
 </html>
