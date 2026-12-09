@@ -6,7 +6,7 @@
   <title>元智新生攻略</title>
   <link href="https://fonts.googleapis.com/css2?family=Iansui&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
   <!-- ?v=數字：改版時把數字加 1，瀏覽器就會抓新的檔案，不會用舊的快取 -->
-  <link rel="stylesheet" href="style.css?v=24">
+  <link rel="stylesheet" href="style.css?v=26">
 </head>
 <body>
   <div class="phone">
@@ -80,6 +80,9 @@
         </button>
         <button class="board side-btn" id="btnSetting">
           設定
+        </button>
+        <button class="board side-btn" id="btnAttend">
+          點名
         </button>
       </div>
 
@@ -190,6 +193,24 @@
       <button class="board quiz-start" id="btnQuizStart">開始作答</button>
     </section>
 
+    <!-- ===== 點名：拍照打卡，記錄時間 ===== -->
+    <section class="screen attend hidden" id="attend">
+      <button class="board back" id="btnAttendBack">返回</button>
+
+      <!-- 右上角相機：其實是一個「選檔案」的輸入框，手機上會直接打開鏡頭 -->
+      <label class="board camera-btn">
+        <span class="camera-icon"></span>
+        拍照
+        <input type="file" id="cameraInput" accept="image/*" capture="environment">
+      </label>
+
+      <div class="board attend-title">點名紀錄</div>
+      <p class="attend-count" id="attendCount">還沒點名，按右上角相機拍照</p>
+
+      <!-- 拍好的照片會一張一張加在這裡，最新的在最上面 -->
+      <div class="attend-list" id="attendList"></div>
+    </section>
+
     <!-- ===== 攻略畫面：主角背影 + 角色面對面 ===== -->
     <section class="screen date hidden" id="date">
       <button class="board back" id="btnDateBack">返回</button>
@@ -242,6 +263,6 @@
 
   </div>
 
-  <script src="script.js?v=19"></script>
+  <script src="script.js?v=20"></script>
 </body>
 </html>

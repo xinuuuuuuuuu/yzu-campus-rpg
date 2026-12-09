@@ -665,3 +665,58 @@ document.getElementById("btnQuizBack").addEventListener("click", function () {
   quiz.classList.add("hidden");
   home.classList.remove("hidden");
 });
+
+// ===== 點名：拍照打卡，記錄時間 =====
+let attend = document.getElementById("attend");
+let cameraInput = document.getElementById("cameraInput");
+let attendList = document.getElementById("attendList");
+let attendCount = document.getElementById("attendCount");
+let attendTimes = 0;   // 點名幾次了
+
+// 數字補成兩位數：5 → "05"
+function two(n) {
+  if (n < 10) {
+    return "0" + n;
+  }
+  return "" + n;
+}
+
+// 打開點名畫面
+document.getElementById("btnAttend").addEventListener("click", function () {
+  home.classList.add("hidden");
+  attend.classList.remove("hidden");
+});
+
+// 返回校園
+document.getElementById("btnAttendBack").addEventListener("click", function () {
+  attend.classList.add("hidden");
+  home.classList.remove("hidden");
+});
+
+// 拍好照片（或選好照片）之後
+cameraInput.addEventListener("change", function () {
+  let file = cameraInput.files[0];
+  if (!file) {
+    return;   // 取消拍照
+  }
+
+  // 【超出 W8】把照片變成可以放進 <img> 的網址
+  let photo = URL.createObjectURL(file);
+
+  // 【超出 W8】取得現在的日期和時間
+  let now = new Date();
+  let day = now.getFullYear() + "/" + two(now.getMonth() + 1) + "/" + two(now.getDate());
+  let time = two(now.getHours()) + ":" + two(now.getMinutes()) + ":" + two(now.getSeconds());
+
+  attendTimes = attendTimes + 1;
+  attendCount.textContent = "已點名 " + attendTimes + " 次";
+
+  // 新的一筆加在最上面
+  attendList.innerHTML =
+    '<div class="board attend-item">' +
+      '<img src="' + photo + '" alt="點名照片">' +
+      '<p class="attend-time">第 ' + attendTimes + ' 次點名<br>' + day + '<br>' + time + '</p>' +
+    '</div>' + attendList.innerHTML;
+
+  cameraInput.value = "";   // 清掉，下次拍同一張也會觸發
+});
