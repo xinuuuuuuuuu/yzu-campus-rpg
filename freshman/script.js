@@ -746,8 +746,7 @@ cameraInput.addEventListener("change", function () {
 
   // 【超出 W8】取得現在的日期和時間
   let now = new Date();
-  let day = now.getFullYear() + "/" + two(now.getMonth() + 1) + "/" + two(now.getDate());
-  let time = two(now.getHours()) + ":" + two(now.getMinutes()) + ":" + two(now.getSeconds());
+  let time = two(now.getHours()) + ":" + two(now.getMinutes());
 
   attendTimes = attendTimes + 1;
   attendCount.textContent = "已點名 " + attendTimes + " 次";
@@ -756,7 +755,7 @@ cameraInput.addEventListener("change", function () {
   attendList.innerHTML =
     '<div class="board attend-item">' +
       '<img src="' + photo + '" alt="點名照片">' +
-      '<p class="attend-time">第 ' + attendTimes + ' 次點名<br>' + day + '<br>' + time + '</p>' +
+      '<p class="attend-time">' + time + ' 點名</p>' +
     '</div>' + attendList.innerHTML;
 
   cameraInput.value = "";   // 清掉，下次拍同一張也會觸發
