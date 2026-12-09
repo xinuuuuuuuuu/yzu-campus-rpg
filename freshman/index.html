@@ -6,7 +6,7 @@
   <title>元智新生攻略</title>
   <link href="https://fonts.googleapis.com/css2?family=Iansui&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
   <!-- ?v=數字：改版時把數字加 1，瀏覽器就會抓新的檔案，不會用舊的快取 -->
-  <link rel="stylesheet" href="style.css?v=26">
+  <link rel="stylesheet" href="style.css?v=27">
 </head>
 <body>
   <div class="phone">
@@ -73,10 +73,10 @@
         </div>
       </div>
 
-      <!-- 左邊：吊著的圖鑑板 -->
+      <!-- 左邊：吊著的課表板 -->
       <div class="side">
         <button class="board side-btn" id="btnBook">
-          圖鑑
+          課表
         </button>
         <button class="board side-btn" id="btnSetting">
           設定
@@ -245,24 +245,24 @@
       </div>
     </section>
 
-    <!-- ===== 圖鑑畫面 ===== -->
+    <!-- ===== 課表畫面：放自己的課表截圖 ===== -->
     <section class="screen book hidden" id="book">
       <button class="board back" id="btnBack">返回</button>
-      <div class="board plank"><h1>圖 鑑</h1></div>
+      <div class="board plank"><h1>課 表</h1></div>
 
-      <div class="grid">
-        <div class="board card"><span>？</span><p>未解鎖</p></div>
-        <div class="board card"><span>？</span><p>未解鎖</p></div>
-        <div class="board card"><span>？</span><p>未解鎖</p></div>
-        <div class="board card"><span>？</span><p>未解鎖</p></div>
-        <div class="board card"><span>？</span><p>未解鎖</p></div>
-        <div class="board card"><span>？</span><p>未解鎖</p></div>
-      </div>
-      <p class="tip">去攻略校園，解鎖更多圖鑑吧！</p>
+      <!-- 選照片的按鈕：點了會打開手機相簿 -->
+      <label class="board upload-btn">
+        <span id="uploadText">放上課表截圖</span>
+        <input type="file" id="scheduleInput" accept="image/*">
+      </label>
+
+      <!-- 課表圖片；還沒放的時候顯示提示 -->
+      <p class="tip" id="scheduleTip">還沒有課表，按上面的按鈕放一張截圖吧！</p>
+      <img class="schedule-img hidden" id="scheduleImg" alt="我的課表">
     </section>
 
   </div>
 
-  <script src="script.js?v=20"></script>
+  <script src="script.js?v=21"></script>
 </body>
 </html>

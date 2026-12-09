@@ -1157,3 +1157,35 @@ button.board:active,
   font-weight: 700;
   line-height: 1.5;
 }
+
+/* ===== 課表 ===== */
+.book {
+  overflow-y: auto;          /* 課表很長時可以往下滑 */
+  box-sizing: border-box;
+}
+
+.upload-btn {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 14px;
+  padding: 10px 24px;
+  font-size: 22px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.upload-btn input {
+  display: none;             /* 真正的選檔案框藏起來，點板子就會打開相簿 */
+}
+
+.schedule-img {
+  display: block;
+  width: 100%;
+  border: 4px solid var(--ink);
+  border-radius: 6px;
+  background: #fff6e0;
+}
+
+.schedule-img.hidden {
+  display: none;
+}

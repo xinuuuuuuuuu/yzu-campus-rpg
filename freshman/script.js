@@ -344,17 +344,58 @@ btnMeetBack.addEventListener("click", function () {
   home.classList.remove("hidden");
 });
 
-// ===== 圖鑑 =====
-// 打開圖鑑
+// ===== 課表 =====
+let scheduleInput = document.getElementById("scheduleInput");
+let scheduleImg = document.getElementById("scheduleImg");
+let scheduleTip = document.getElementById("scheduleTip");
+let uploadText = document.getElementById("uploadText");
+
+// 把課表圖片顯示出來
+function showSchedule(src) {
+  scheduleImg.src = src;
+  scheduleImg.classList.remove("hidden");
+  scheduleTip.classList.add("hidden");
+  uploadText.textContent = "換一張課表";
+}
+
+// 一打開遊戲：如果之前存過課表，就拿出來
+let savedSchedule = localStorage.getItem("schedule");
+if (savedSchedule) {
+  showSchedule(savedSchedule);
+}
+
+// 打開課表
 btnBook.addEventListener("click", function () {
   home.classList.add("hidden");
   book.classList.remove("hidden");
 });
 
-// 從圖鑑回主畫面
+// 從課表回主畫面
 btnBack.addEventListener("click", function () {
   book.classList.add("hidden");
   home.classList.remove("hidden");
+});
+
+// 選好課表截圖之後
+scheduleInput.addEventListener("change", function () {
+  let file = scheduleInput.files[0];
+  if (!file) {
+    return;   // 取消選圖
+  }
+  // 【超出 W8】FileReader：把圖片讀成一串文字，才能存進 localStorage
+  let reader = new FileReader();
+  reader.addEventListener("load", function () {
+    showSchedule(reader.result);
+    // 存起來，下次打開還在；圖片太大存不下就只顯示這一次
+    try {
+      localStorage.setItem("schedule", reader.result);
+    } catch (e) {
+      scheduleTip.textContent = "圖片太大存不下來，重新整理後要再放一次";
+      scheduleTip.classList.remove("hidden");
+    }
+  });
+  reader.readAsDataURL(file);
+  scheduleInput.value = "";
 });
 
 // ===== 學餐：圓盤抽籤 =====
