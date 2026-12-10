@@ -3,11 +3,374 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- 打開 GitHub Pages 給的網址時，自動跳到 freshman 資料夾裡的遊戲 -->
-  <meta http-equiv="refresh" content="0; url=freshman/">
   <title>元智新生攻略</title>
+  <link href="https://fonts.googleapis.com/css2?family=Iansui&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+  <!-- ?v=數字：改版時把數字加 1，瀏覽器就會抓新的檔案，不會用舊的快取 -->
+  <link rel="stylesheet" href="style.css?v=62">
 </head>
 <body>
-  <p>正在前往遊戲……如果沒有自動跳轉，請點 <a href="freshman/">這裡</a>。</p>
+  <div class="phone">
+
+    <!-- ===== 遊戲起始畫面：選角色、取名字 ===== -->
+    <section class="screen start" id="start">
+      <div class="board start-title">
+        <span class="y">Y</span><span class="z">Z</span><span class="u">U</span> 校園遊戲
+      </div>
+
+      <div class="board start-panel">
+        <p class="panel-head">選擇你的角色</p>
+
+        <!-- 分頁：男／女／其他 -->
+        <div class="tabs">
+          <button class="board tab picked" id="tab-m" onclick="showGroup('m')">男生</button>
+          <button class="board tab" id="tab-f" onclick="showGroup('f')">女生</button>
+          <button class="board tab" id="tab-o" onclick="showGroup('o')">其他</button>
+        </div>
+
+        <div class="group" id="group-m">
+          <button class="board pick" id="pick-m1" onclick="pickRole('m1')"><img src="images/p-m1.png" alt="黑外套男生"></button>
+          <button class="board pick" id="pick-m2" onclick="pickRole('m2')"><img src="images/p-m2.png" alt="毛帽男生"></button>
+          <button class="board pick" id="pick-m3" onclick="pickRole('m3')"><img src="images/p-m3.png" alt="墨鏡男生"></button>
+        </div>
+        <div class="group hidden" id="group-f">
+          <button class="board pick" id="pick-f0" onclick="pickRole('f0')"><img src="images/p-f0.png" alt="帽T女生"></button>
+          <button class="board pick" id="pick-f1" onclick="pickRole('f1')"><img src="images/p-f1.png" alt="捲髮女生"></button>
+          <button class="board pick" id="pick-f2" onclick="pickRole('f2')"><img src="images/p-f2.png" alt="馬尾女生"></button>
+        </div>
+        <div class="group hidden" id="group-o">
+          <button class="board pick" id="pick-o1" onclick="pickRole('o1')"><img src="images/p-o1.png" alt="流浪漢"></button>
+          <button class="board pick" id="pick-o2" onclick="pickRole('o2')"><img src="images/p-o2.png" alt="蟑螂"></button>
+          <button class="board pick" id="pick-o3" onclick="pickRole('o3')"><img src="images/p-o3.png" alt="橘貓"></button>
+        </div>
+
+        <!-- 名字 -->
+        <label class="name-row">名字：<input type="text" id="nameInput" maxlength="8" placeholder="輸入你的名字"></label>
+      </div>
+
+      <button class="board start-btn" id="btnStart">開始遊戲</button>
+      <p class="start-tip hidden" id="startTip">先選一個角色喔！</p>
+    </section>
+
+    <!-- ===== 主畫面：YZU 字牌前 ===== -->
+    <section class="screen hidden" id="home">
+
+      <!-- 點地圖時出現的小圈圈 -->
+      <div class="marker hidden" id="marker"></div>
+
+      <!-- 主角（放在木板前面，木板會蓋在她上面） -->
+      <div class="girl-wrap" id="girlWrap"><img class="girl" id="girl" src="images/p-f0.png" alt="主角"></div>
+
+      <!-- YZU 字牌（從背景剪下來疊在上面）：主角走到字牌後面時會被它擋住 -->
+      <div class="sign-box"><img class="yzu-sign" src="images/sign.png" alt=""></div>
+
+      <!-- 左上：身分板子 -->
+      <div class="board status">
+        <div class="avatar"><img id="avatarImg" src="images/a-f0.png" alt="頭像"></div>
+        <div class="info">
+          <p class="name" id="playerName">Molly</p>
+          <p class="title">Lv.1 大一新生</p>
+          <div class="bar"><div class="fill" id="fill"></div><span class="exp-text" id="expText">0%</span></div>
+        </div>
+      </div>
+
+      <!-- 左邊：吊著的課表板 -->
+      <div class="side">
+        <button class="board side-btn" id="btnBook">
+          課表
+        </button>
+        <button class="board side-btn" id="btnAttend">
+          點名
+        </button>
+        <button class="board side-btn" id="btnMiniGames">
+          遊戲
+        </button>
+        <button class="board side-btn" id="btnSetting">
+          設定
+        </button>
+      </div>
+
+      <!-- 下方：兩塊路標 -->
+      <div class="signs">
+        <!-- 學餐：從「逛逛校園」的柱子往右岔出來的小箭頭板 -->
+        <!-- 交通：學餐上面再一塊小箭頭板，直接打開元智交通網 -->
+        <a class="canteen traffic" href="https://traffic.yzu.edu.tw/" target="_blank"><span>交通</span></a>
+        <button class="canteen" id="btnFood"><span>學餐</span></button>
+        <button class="sign left" id="btnClass">
+          <span class="arrow">教學大樓</span>
+          <span class="post"></span>
+        </button>
+        <button class="sign right" id="btnWalk">
+          <span class="arrow">逛逛校園</span>
+          <span class="post"></span>
+        </button>
+      </div>
+
+      <!-- 最下方：遊戲名稱 -->
+      <div class="board banner">
+        <span class="y">Y</span><span class="z">Z</span><span class="u">U</span> 校園遊戲
+      </div>
+
+      <!-- 小提示板 -->
+      <div class="board toast hidden" id="toast">
+        <p id="toastText"></p>
+      </div>
+    </section>
+
+    <!-- ===== 學餐：圓盤抽籤 ===== -->
+    <section class="screen food hidden" id="food">
+      <button class="board back" id="btnFoodBack">返回</button>
+      <div class="board food-title">今天吃什麼？</div>
+
+      <div class="wheel-wrap">
+        <div class="pointer"></div>
+        <!-- 轉盤：20 格，每格 18 度，從正上方順時針排 -->
+        <div class="wheel" id="wheel">
+          <span class="slice" id="s0" style="transform: rotate(-81deg);">路易莎</span>
+          <span class="slice" id="s1" style="transform: rotate(-63deg);">小紅屋</span>
+          <span class="slice" id="s2" style="transform: rotate(-45deg);">安南屋</span>
+          <span class="slice" id="s3" style="transform: rotate(-27deg);">八國chill一夏</span>
+          <span class="slice" id="s4" style="transform: rotate(-9deg);">教職員餐廳</span>
+          <span class="slice" id="s5" style="transform: rotate(9deg);">麥味登</span>
+          <span class="slice" id="s6" style="transform: rotate(27deg);">天和書局</span>
+          <span class="slice" id="s7" style="transform: rotate(45deg);">木筷子</span>
+          <span class="slice" id="s8" style="transform: rotate(63deg);">自助餐</span>
+          <span class="slice" id="s9" style="transform: rotate(81deg);">仙桃總部</span>
+          <span class="slice" id="s10" style="transform: rotate(99deg);">冰窖</span>
+          <span class="slice" id="s11" style="transform: rotate(117deg);">陶邑</span>
+          <span class="slice" id="s12" style="transform: rotate(135deg);">美而美</span>
+          <span class="slice" id="s13" style="transform: rotate(153deg);">好食廚房</span>
+          <span class="slice" id="s14" style="transform: rotate(171deg);">滷味</span>
+          <span class="slice" id="s15" style="transform: rotate(189deg);">美味城</span>
+          <span class="slice" id="s16" style="transform: rotate(207deg);">炸雞大獅</span>
+          <span class="slice" id="s17" style="transform: rotate(225deg);">丼滋丼</span>
+          <span class="slice" id="s18" style="transform: rotate(243deg);">oh 莫！韓式料理</span>
+          <span class="slice" id="s19" style="transform: rotate(261deg);">鋒哥麵飯館</span>
+        </div>
+        <button class="board spin" id="btnSpin">轉！</button>
+      </div>
+
+      <div class="board food-result" id="foodResult">按中間的「轉！」抽一間</div>
+      <!-- 點餐按鈕：一直放在轉盤下面，兩家並排 -->
+      <div class="order-row">
+        <a class="louisa-btn" href="https://miniapp.line.me/1657160334-do4e2V4r" target="_blank">
+          <span class="louisa-en">LOUISA COFFEE</span>
+          <span class="louisa-zh">路易莎點餐</span>
+        </a>
+        <!-- 麥味登：元智店門口海報上的外帶掃碼網址 -->
+        <a class="mwd-btn" href="https://liff.line.me/2005469751-Y1RrKpQj/EnterPage?StoreId=NMJYJ02&amp;Type=0&amp;Default=2" target="_blank">
+          <span class="mwd-logo">MWD</span>
+          <span class="mwd-zh">麥味登點餐</span>
+        </a>
+      </div>
+    </section>
+
+
+
+
+    <!-- ===== 教學大樓：校園問答 ===== -->
+    <!-- 教學大樓：選要玩問答還是遊戲 -->
+    <section class="screen building hidden" id="building">
+      <button class="board back" id="btnBuildingBack">返回</button>
+      <div class="board attend-title">教學大樓</div>
+      <div class="building-menu">
+        <button class="board building-btn" id="btnGoQuiz">
+          問答
+          <span class="building-sub">元智校園問答</span>
+        </button>
+        <button class="board building-btn" id="btnGoAI">
+          AI 程式設計
+          <span class="building-sub">AI 題目 5 題</span>
+        </button>
+        <button class="board building-btn" id="btnGoWeb">
+          Web 新手村
+          <span class="building-sub">8 週測驗</span>
+        </button>
+        <button class="board building-btn" id="btnGoLandmark">
+          大地遊戲
+          <span class="building-sub">拍照找地標</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== 小遊戲 ===== -->
+    <section class="screen building hidden" id="miniGames">
+      <button class="board back" id="btnMiniBack">返回</button>
+      <div class="board attend-title">小遊戲</div>
+      <div class="building-menu">
+        <button class="board building-btn" id="btnGoMole">
+          打地鼠
+          <span class="building-sub">20 秒內打越多越好</span>
+        </button>
+        <button class="board building-btn" id="btnGoSnake">
+          貪吃蛇
+          <span class="building-sub">吃越多越長，別撞牆</span>
+        </button>
+        <button class="board building-btn" id="btnGoReact">
+          反應力測試
+          <span class="building-sub">變綠色就快按</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 打地鼠 -->
+    <section class="screen building hidden" id="moleGame">
+      <button class="board back mini-back">返回</button>
+      <div class="board attend-title">打地鼠</div>
+      <p class="attend-count" id="moleInfo">地鼠跑出來就點牠！</p>
+      <!-- 9 個洞由 script.js 用迴圈做出來 -->
+      <div class="mole-field" id="moleField"></div>
+      <p class="attend-count" id="moleBest">最高紀錄：0 隻</p>
+      <div class="mini-row">
+        <button class="board quiz-start" id="moleStart">開始</button>
+      </div>
+    </section>
+
+    <!-- 貪吃蛇 -->
+    <section class="screen building hidden" id="snakeGame">
+      <button class="board back mini-back">返回</button>
+      <div class="board attend-title">貪吃蛇</div>
+      <p class="attend-count snake-info" id="snakeInfo">分數：0　最高：0</p>
+      <!-- 15×15 格子由 script.js 用迴圈做出來 -->
+      <div class="snake-board" id="snakeBoard"></div>
+      <!-- 方向鍵 -->
+      <div class="snake-pad">
+        <button class="board pad-btn pad-up" id="padUp">上</button>
+        <button class="board pad-btn pad-left" id="padLeft">左</button>
+        <button class="board pad-btn pad-right" id="padRight">右</button>
+        <button class="board pad-btn pad-down" id="padDown">下</button>
+      </div>
+      <div class="mini-row">
+        <button class="board quiz-start" id="snakeStart">開始</button>
+      </div>
+    </section>
+
+    <!-- 反應力測試 -->
+    <section class="screen building hidden" id="reactGame">
+      <button class="board back mini-back">返回</button>
+      <div class="board attend-title">反應力測試</div>
+      <p class="attend-count" id="reactInfo">按下面的大按鈕開始，變綠色就馬上再按一次！</p>
+      <button class="board react-big" id="reactBig">開始</button>
+      <p class="attend-count" id="reactBest">最快紀錄：還沒有</p>
+    </section>
+
+    <!-- Web 新手村：先選第幾週（背景跟教學大樓一樣），點了才進教室作答 -->
+    <section class="screen building weeks hidden" id="weeks">
+      <button class="board back" id="btnWeeksBack">返回</button>
+      <div class="board attend-title">Web 新手村</div>
+      <!-- 8 個週次按鈕由 script.js 用迴圈做出來 -->
+      <div class="week-list" id="weekList"></div>
+    </section>
+
+    <!-- 問答：教室背景，題目寫在畫裡的黑板上 -->
+    <section class="screen quiz hidden" id="quiz">
+      <!-- 教室圖和黑板上的字包在一起，螢幕大小不同字也會對準黑板 -->
+      <div class="classroom">
+        <img class="classroom-img" src="images/classroom.webp" alt="教室">
+        <div class="board-text">
+          <p class="chalk-small" id="quizNo">第 1 題</p>
+          <p class="chalk-q" id="quizQ">準備好了嗎？</p>
+          <p class="chalk-small" id="quizHint"></p>
+        </div>
+      </div>
+
+      <button class="board back" id="btnQuizBack">返回</button>
+
+      <!-- 下面：選項、分數、開始鍵 -->
+      <div class="quiz-bottom">
+        <div class="choices hidden" id="choices">
+          <button class="board choice" id="choiceA">A</button>
+          <button class="board choice" id="choiceB">B</button>
+          <button class="board choice" id="choiceC">C</button>
+          <!-- 第四個選項：只有 AI 程式設計的題目會用到 -->
+          <button class="board choice hidden" id="choiceD">D</button>
+        </div>
+        <div class="board quiz-score">答對 <b id="rightText">0</b> 題</div>
+        <button class="board quiz-start" id="btnQuizStart">開始作答</button>
+      </div>
+    </section>
+
+    <!-- ===== 點名：拍照打卡，記錄時間 ===== -->
+    <!-- 找地標：拍校園地標的照片，模型認出是哪一個就收集起來 -->
+    <section class="screen landmark hidden" id="landmark">
+      <button class="board back" id="btnLandmarkBack">返回</button>
+
+      <!-- 右上角相機（跟點名一樣） -->
+      <label class="board camera-btn">
+        <span class="camera-icon"></span>
+        拍照
+        <input type="file" id="landmarkInput" accept="image/*" capture="environment">
+      </label>
+
+      <div class="board attend-title">找地標</div>
+      <p class="attend-count" id="landmarkCount">已找到 0 / 5 個</p>
+
+      <!-- 拍到的照片和辨識結果 -->
+      <div class="board landmark-result">
+        <img class="landmark-photo hidden" id="landmarkPhoto" alt="拍到的照片">
+        <p class="landmark-text" id="landmarkText">到校園裡找這五個地標，按右上角拍照！</p>
+      </div>
+
+      <!-- 五個地標的收集進度：還沒找到是灰色，找到了變彩色 -->
+      <div class="landmark-list">
+        <div class="landmark-item" id="lm0">
+          <img class="lm-icon" src="images/lm0.png" alt="">
+          <span class="lm-name" id="lmName0">？？？</span>
+        </div>
+        <div class="landmark-item" id="lm1">
+          <img class="lm-icon" src="images/lm1.png" alt="">
+          <span class="lm-name" id="lmName1">？？？</span>
+        </div>
+        <div class="landmark-item" id="lm2">
+          <img class="lm-icon" src="images/lm2.png" alt="">
+          <span class="lm-name" id="lmName2">？？？</span>
+        </div>
+        <div class="landmark-item" id="lm3">
+          <img class="lm-icon" src="images/lm3.png" alt="">
+          <span class="lm-name" id="lmName3">？？？</span>
+        </div>
+        <div class="landmark-item" id="lm4">
+          <img class="lm-icon" src="images/lm4.png" alt="">
+          <span class="lm-name" id="lmName4">？？？</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen attend hidden" id="attend">
+      <button class="board back" id="btnAttendBack">返回</button>
+
+      <!-- 右上角相機：其實是一個「選檔案」的輸入框，手機上會直接打開鏡頭 -->
+      <label class="board camera-btn">
+        <span class="camera-icon"></span>
+        拍照
+        <input type="file" id="cameraInput" accept="image/*" capture="environment">
+      </label>
+
+      <div class="board attend-title">點名紀錄</div>
+      <p class="attend-count" id="attendCount">還沒點名，按右上角相機拍照</p>
+
+      <!-- 拍好的照片會一張一張加在這裡，最新的在最上面 -->
+      <div class="attend-list" id="attendList"></div>
+    </section>
+
+
+    <!-- ===== 課表畫面：放自己的課表截圖 ===== -->
+    <section class="screen book hidden" id="book">
+      <button class="board back" id="btnBack">返回</button>
+      <div class="board plank"><h1>課 表</h1></div>
+
+      <!-- 選照片的按鈕：點了會打開手機相簿 -->
+      <label class="board upload-btn">
+        <span id="uploadText">放上課表截圖</span>
+        <input type="file" id="scheduleInput" accept="image/*">
+      </label>
+
+      <!-- 課表圖片；還沒放的時候顯示提示 -->
+      <p class="tip" id="scheduleTip">還沒有課表，按上面的按鈕放一張截圖吧！</p>
+      <img class="schedule-img hidden" id="scheduleImg" alt="我的課表">
+    </section>
+
+  </div>
+
+  <script src="script.js?v=51"></script>
 </body>
 </html>
