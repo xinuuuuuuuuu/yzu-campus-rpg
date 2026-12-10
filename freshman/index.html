@@ -6,7 +6,7 @@
   <title>元智新生攻略</title>
   <link href="https://fonts.googleapis.com/css2?family=Iansui&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
   <!-- ?v=數字：改版時把數字加 1，瀏覽器就會抓新的檔案，不會用舊的快取 -->
-  <link rel="stylesheet" href="style.css?v=56">
+  <link rel="stylesheet" href="style.css?v=62">
 </head>
 <body>
   <div class="phone">
@@ -164,33 +164,7 @@
       </div>
     </section>
 
-    <!-- ===== 逛逛校園：遇到角色 ===== -->
-    <!-- 逛逛校園：放同學做的像素校園地圖（檔案在 campus 資料夾） -->
-    <section class="screen campus hidden" id="campus">
-      <button class="board back" id="btnCampusBack">返回</button>
-      <iframe class="campus-frame" id="campusFrame" title="像素校園地圖"></iframe>
-    </section>
 
-    <section class="screen meet hidden" id="meet">
-      <button class="board back" id="btnMeetBack">返回</button>
-      <!-- 右上角：角色稱號 -->
-      <div class="board title-tag"><span id="titleText">熱舞社學姊</span></div>
-      <img class="card-img" id="cardImg" src="images/c1-full.jpg" alt="遇到的角色">
-      <div class="board ask">
-        <p>在校園裡遇到了一個人……</p>
-        <p class="ask-q">要攻略嗎？</p>
-        <div class="ask-btns">
-          <button class="board yes" id="btnYes">是</button>
-          <button class="board no" id="btnNo">否</button>
-        </div>
-      </div>
-
-      <!-- 按太多次「否」的提醒 -->
-      <div class="board toast picky hidden" id="picky">
-        <p>按太多次了喔！</p>
-        <p>那麼挑～</p>
-      </div>
-    </section>
 
 
     <!-- ===== 教學大樓：校園問答 ===== -->
@@ -223,9 +197,9 @@
       <button class="board back" id="btnMiniBack">返回</button>
       <div class="board attend-title">小遊戲</div>
       <div class="building-menu">
-        <button class="board building-btn" id="btnGoTap">
-          狂點 10 秒
-          <span class="building-sub">看你手指有多快</span>
+        <button class="board building-btn" id="btnGoMole">
+          打地鼠
+          <span class="building-sub">20 秒內打越多越好</span>
         </button>
         <button class="board building-btn" id="btnGoSnake">
           貪吃蛇
@@ -238,13 +212,17 @@
       </div>
     </section>
 
-    <!-- 狂點 10 秒 -->
-    <section class="screen building hidden" id="tapGame">
+    <!-- 打地鼠 -->
+    <section class="screen building hidden" id="moleGame">
       <button class="board back mini-back">返回</button>
-      <div class="board attend-title">狂點 10 秒</div>
-      <p class="attend-count" id="tapInfo">按一下圓圈就開始，10 秒內狂點！</p>
-      <button class="board tap-big" id="tapBig">開始</button>
-      <p class="attend-count" id="tapBest">最高紀錄：0 下</p>
+      <div class="board attend-title">打地鼠</div>
+      <p class="attend-count" id="moleInfo">地鼠跑出來就點牠！</p>
+      <!-- 9 個洞由 script.js 用迴圈做出來 -->
+      <div class="mole-field" id="moleField"></div>
+      <p class="attend-count" id="moleBest">最高紀錄：0 隻</p>
+      <div class="mini-row">
+        <button class="board quiz-start" id="moleStart">開始</button>
+      </div>
     </section>
 
     <!-- 貪吃蛇 -->
@@ -254,13 +232,15 @@
       <p class="attend-count snake-info" id="snakeInfo">分數：0　最高：0</p>
       <!-- 15×15 格子由 script.js 用迴圈做出來 -->
       <div class="snake-board" id="snakeBoard"></div>
-      <!-- 方向鍵，中間是開始 -->
+      <!-- 方向鍵 -->
       <div class="snake-pad">
         <button class="board pad-btn pad-up" id="padUp">上</button>
         <button class="board pad-btn pad-left" id="padLeft">左</button>
-        <button class="board pad-btn pad-mid" id="snakeStart">開始</button>
         <button class="board pad-btn pad-right" id="padRight">右</button>
         <button class="board pad-btn pad-down" id="padDown">下</button>
+      </div>
+      <div class="mini-row">
+        <button class="board quiz-start" id="snakeStart">開始</button>
       </div>
     </section>
 
@@ -372,39 +352,6 @@
       <div class="attend-list" id="attendList"></div>
     </section>
 
-    <!-- ===== 攻略畫面：主角背影 + 角色面對面 ===== -->
-    <section class="screen date hidden" id="date">
-      <button class="board back" id="btnDateBack">返回</button>
-      <!-- 攻略場景：每位角色一張，人已經畫在背景裡 -->
-      <div class="scene">
-        <img class="date-bg" id="dateImg" src="images/s1.webp" alt="攻略的角色">
-      </div>
-      <img class="date-me" id="meBack" src="images/b-f0.png" alt="主角的背影">
-
-      <!-- 左上角：好感度、受挫度 -->
-      <div class="bars">
-        <div class="bar-row">
-          <span class="badge love">好</span>
-          <div class="bar-box">
-            <p class="bar-label">好感度 <span id="loveText">0</span>%</p>
-            <div class="bar"><div class="bar-fill love-fill" id="loveFill"></div></div>
-          </div>
-        </div>
-        <div class="bar-row">
-          <span class="badge sad">挫</span>
-          <div class="bar-box">
-            <p class="bar-label">受挫度 <span id="sadText">0</span>%</p>
-            <div class="bar"><div class="bar-fill sad-fill" id="sadFill"></div></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 下面：對話框 -->
-      <div class="talk" id="talk">
-        <div class="board talk-name" id="talkName">熱舞社學姊</div>
-        <p class="talk-text" id="talkText"></p>
-      </div>
-    </section>
 
     <!-- ===== 課表畫面：放自己的課表截圖 ===== -->
     <section class="screen book hidden" id="book">
@@ -424,6 +371,6 @@
 
   </div>
 
-  <script src="script.js?v=45"></script>
+  <script src="script.js?v=51"></script>
 </body>
 </html>

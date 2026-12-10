@@ -188,175 +188,9 @@ home.addEventListener("click", function (event) {
   }, 600);
 });
 
-// ===== 逛逛校園：遇到角色，問要不要攻略 =====
-let meet = document.getElementById("meet");
-let cardImg = document.getElementById("cardImg");
-let askQ = document.querySelector(".ask-q");
-let btnWalk = document.getElementById("btnWalk");
-let btnYes = document.getElementById("btnYes");
-let btnNo = document.getElementById("btnNo");
-let btnMeetBack = document.getElementById("btnMeetBack");
-
-// 現在遇到第幾位（圖片叫 c1-full.jpg ~ c5-full.jpg）
-let who = 1;
-let totalPeople = 5;
-
-let titleText = document.getElementById("titleText");
-
-// 每一位角色的稱號
-function getTitle(n) {
-  if (n === 1) {
-    return "熱舞社學姊";
-  } else if (n === 2) {
-    return "健身房學長";
-  } else if (n === 3) {
-    return "阿吉";
-  } else if (n === 4) {
-    return "學霸學長";
-  } else {
-    return "社長";
-  }
-}
-
-// 換成第 who 位角色，並播放滑進來的動畫
-function showPerson() {
-  cardImg.src = "images/c" + who + "-full.jpg";
-  titleText.textContent = getTitle(who);
-  askQ.textContent = "要攻略嗎？";
-  cardImg.classList.remove("slide-in");
-  setTimeout(function () {
-    cardImg.classList.add("slide-in");
-  }, 10);
-}
-
-// 這位角色能不能遇到？
-// 男生玩家：不會遇到學長（第 2、4 位）；女生玩家：不會遇到學姊和社長（第 1、5 位）；其他：全部都會遇到
-function canMeet(n) {
-  if (playerGroup === "m" && (n === 2 || n === 4)) {
-    return false;
-  }
-  if (playerGroup === "f" && (n === 1 || n === 5)) {
-    return false;
-  }
-  return true;
-}
-
-// 換到下一位能遇到的角色（遇不到的就再跳下一位）
-function nextPerson() {
-  who = who + 1;
-  if (who > totalPeople) {
-    who = 1;
-  }
-  if (!canMeet(who)) {
-    nextPerson();
-  }
-}
-
-// 點「逛逛校園」：打開像素校園地圖
-let campus = document.getElementById("campus");
-let campusFrame = document.getElementById("campusFrame");
-let btnCampusBack = document.getElementById("btnCampusBack");
-
-btnWalk.addEventListener("click", function () {
-  home.classList.add("hidden");
-
-  // 像素校園地圖先留著，暫時不顯示：
-  // campus.classList.remove("hidden");
-  // campusFrame.src = "campus/index.html";
-
-  meet.classList.remove("hidden");
-  if (!canMeet(who)) {
-    nextPerson();
-  }
-  showPerson();
-});
-
-// 從校園地圖返回主畫面
-btnCampusBack.addEventListener("click", function () {
-  campus.classList.add("hidden");
-  home.classList.remove("hidden");
-});
-
-// 按了幾次「否」
-let noCount = 0;
-let picky = document.getElementById("picky");
-
-// 否：換下一位（最後一位之後回到第一位）
-btnNo.addEventListener("click", function () {
-  nextPerson();
-  showPerson();
-
-  // 按到第 5 次：跳出提醒，然後重新計算
-  noCount = noCount + 1;
-  if (noCount >= 5) {
-    noCount = 0;
-    picky.classList.remove("hidden");
-    setTimeout(function () {
-      picky.classList.add("hidden");
-    }, 1800);
-  }
-});
-
-// 是：決定攻略（劇情之後再加）
-btnYes.addEventListener("click", function () {
-  startDate();
-});
-
-// ===== 攻略畫面 =====
-let date = document.getElementById("date");
-let dateImg = document.getElementById("dateImg");
-let meBack = document.getElementById("meBack");
-let talkName = document.getElementById("talkName");
-let talkText = document.getElementById("talkText");
-let loveText = document.getElementById("loveText");
-let loveFill = document.getElementById("loveFill");
-let sadText = document.getElementById("sadText");
-let sadFill = document.getElementById("sadFill");
-let btnDateBack = document.getElementById("btnDateBack");
-
-let love = 0;   // 好感度
-let sad = 0;    // 受挫度
-
-// 把好感度、受挫度顯示在左上角的條子上
-function showBars() {
-  loveText.textContent = love;
-  loveFill.style.width = love + "%";
-  sadText.textContent = sad;
-  sadFill.style.width = sad + "%";
-}
-
-// 開始攻略：換上角色圖和自己的背影，數值歸零，對話框先空著
-function startDate() {
-  dateImg.src = "images/s" + who + ".webp";   // 這位角色的場景圖
-  // 阿吉（貓）和學霸學長在圖裡的位置比較低：整張再往上移
-  dateImg.classList.remove("cat-scene");
-  dateImg.classList.remove("nerd-scene");
-  if (who === 3) {
-    dateImg.classList.add("cat-scene");
-  } else if (who === 4) {
-    dateImg.classList.add("nerd-scene");
-  }
-  meBack.src = "images/b-" + playerRole + ".png";
-  love = 0;
-  sad = 0;
-  showBars();
-  talkName.textContent = getTitle(who);
-  talkText.textContent = "";
-  meet.classList.add("hidden");
-  home.classList.add("hidden");
-  date.classList.remove("hidden");
-}
-
-// 返回校園
-btnDateBack.addEventListener("click", function () {
-  date.classList.add("hidden");
-  home.classList.remove("hidden");
-});
-
-// 返回主畫面
-btnMeetBack.addEventListener("click", function () {
-  meet.classList.add("hidden");
-  home.classList.remove("hidden");
+// ===== 逛逛校園：還沒開放，點了只跳提示 =====
+document.getElementById("btnWalk").addEventListener("click", function () {
+  showToast("待開放");
 });
 
 // ===== 課表 =====
@@ -1229,7 +1063,7 @@ async function guessLandmark() {
 
 // ===== 小遊戲 =====
 let miniGames = document.getElementById("miniGames");
-let tapGame = document.getElementById("tapGame");
+let moleGame = document.getElementById("moleGame");
 let reactGame = document.getElementById("reactGame");
 
 // 打開小遊戲選單
@@ -1248,77 +1082,104 @@ document.getElementById("btnMiniBack").addEventListener("click", function () {
 let miniBacks = document.querySelectorAll(".mini-back");
 for (let i = 0; i < miniBacks.length; i++) {
   miniBacks[i].addEventListener("click", function () {
-    stopTap();
+    stopMole();
     stopReact();
     stopSnake();
-    tapGame.classList.add("hidden");
+    moleGame.classList.add("hidden");
     snakeGame.classList.add("hidden");
     reactGame.classList.add("hidden");
     miniGames.classList.remove("hidden");
   });
 }
 
-// ----- 狂點 10 秒 -----
-// 按一下圓圈就開始計時，那一下也算 1 下
-let tapInfo = document.getElementById("tapInfo");
-let tapBig = document.getElementById("tapBig");
-let tapBest = document.getElementById("tapBest");
-let tapCount = 0;
-let tapLeft = 0;         // 還剩幾秒
-let tapTimer = null;     // setInterval 的編號
-let tapping = false;     // 正在計時
-let tapLock = false;     // 剛結束時鎖 1 秒，免得還在狂點就不小心又開始
+// ----- 打地鼠 -----
+// 9 個洞，地鼠每 0.7 秒換一個洞出現，20 秒內點到越多隻越好
+let moleField = document.getElementById("moleField");
+let moleInfo = document.getElementById("moleInfo");
+let moleBest = document.getElementById("moleBest");
+let moleStart = document.getElementById("moleStart");
+let holes = [];          // 9 個洞
+let moleAt = -1;         // 地鼠在第幾個洞，-1 代表沒有
+let moleScore = 0;
+let moleLeft = 0;        // 還剩幾秒
+let moleClock = null;    // 倒數用的 setInterval
+let moleMove = null;     // 地鼠換洞用的 setInterval
 
-let tapRecord = Number(localStorage.getItem("tapBest"));   // 沒有紀錄是 null，Number(null) 是 0
-tapBest.textContent = "最高紀錄：" + tapRecord + " 下";
+let moleRecord = Number(localStorage.getItem("moleBest"));   // 沒有紀錄是 null，Number(null) 是 0
+moleBest.textContent = "最高紀錄：" + moleRecord + " 隻";
 
-document.getElementById("btnGoTap").addEventListener("click", function () {
+// 用迴圈做出 9 個洞，每個洞都可以點
+for (let i = 0; i < 9; i++) {
+  let hole = document.createElement("div");
+  hole.className = "hole";
+  hole.addEventListener("click", function () {
+    if (i === moleAt) {
+      moleScore = moleScore + 1;
+      hole.classList.remove("up");
+      hole.classList.add("hit");   // 打到了：閃一下
+      setTimeout(function () {
+        hole.classList.remove("hit");
+      }, 200);
+      moleAt = -1;
+      moleInfo.textContent = "還剩 " + moleLeft + " 秒　打到 " + moleScore + " 隻";
+    }
+  });
+  moleField.appendChild(hole);
+  holes.push(hole);
+}
+
+document.getElementById("btnGoMole").addEventListener("click", function () {
   miniGames.classList.add("hidden");
-  tapGame.classList.remove("hidden");
+  moleGame.classList.remove("hidden");
 });
 
-// 停掉計時器（返回、時間到都會用到）
-function stopTap() {
-  clearInterval(tapTimer);
-  tapping = false;
+// 地鼠換到另一個洞（不會跟上一次同一個洞）
+function moveMole() {
+  if (moleAt !== -1) {
+    holes[moleAt].classList.remove("up");
+  }
+  let n = Math.floor(Math.random() * 9);
+  while (n === moleAt) {
+    n = Math.floor(Math.random() * 9);
+  }
+  moleAt = n;
+  holes[moleAt].classList.add("up");
 }
 
-function startTap() {
-  clearInterval(tapTimer);   // 先關掉舊的，才不會越跑越快
-  tapCount = 0;
-  tapLeft = 10;
-  tapping = true;
-  tapInfo.textContent = "還剩 10 秒";
-  tapTimer = setInterval(function () {
-    tapLeft = tapLeft - 1;
-    tapInfo.textContent = "還剩 " + tapLeft + " 秒";
-    if (tapLeft <= 0) {
-      stopTap();
-      tapInfo.textContent = "時間到！你點了 " + tapCount + " 下";
-      if (tapCount > tapRecord) {
-        tapRecord = tapCount;
-        localStorage.setItem("tapBest", tapRecord);
-        tapInfo.textContent = "新紀錄！你點了 " + tapCount + " 下";
+// 停掉兩個計時器、收起地鼠（返回、時間到都會用到）
+function stopMole() {
+  clearInterval(moleClock);
+  clearInterval(moleMove);
+  for (let i = 0; i < holes.length; i++) {
+    holes[i].classList.remove("up");
+  }
+  moleAt = -1;
+  moleStart.classList.remove("hidden");
+}
+
+moleStart.addEventListener("click", function () {
+  stopMole();   // 先關掉舊的，才不會越跑越快
+  moleScore = 0;
+  moleLeft = 20;
+  moleInfo.textContent = "還剩 20 秒　打到 0 隻";
+  moleStart.classList.add("hidden");
+  moveMole();
+  moleMove = setInterval(moveMole, 700);
+  moleClock = setInterval(function () {
+    moleLeft = moleLeft - 1;
+    moleInfo.textContent = "還剩 " + moleLeft + " 秒　打到 " + moleScore + " 隻";
+    if (moleLeft <= 0) {
+      stopMole();
+      moleStart.textContent = "再玩一次";
+      moleInfo.textContent = "時間到！打到 " + moleScore + " 隻";
+      if (moleScore > moleRecord) {
+        moleRecord = moleScore;
+        localStorage.setItem("moleBest", moleRecord);
+        moleInfo.textContent = "新紀錄！打到 " + moleScore + " 隻";
       }
-      tapBest.textContent = "最高紀錄：" + tapRecord + " 下";
-      tapLock = true;
-      setTimeout(function () {
-        tapLock = false;
-        tapBig.textContent = "再玩";
-      }, 1000);
+      moleBest.textContent = "最高紀錄：" + moleRecord + " 隻";
     }
   }, 1000);
-}
-
-tapBig.addEventListener("click", function () {
-  if (tapLock) {
-    return;
-  }
-  if (tapping === false) {
-    startTap();
-  }
-  tapCount = tapCount + 1;
-  tapBig.textContent = tapCount;
 });
 
 // ----- 貪吃蛇 -----
@@ -1389,6 +1250,7 @@ function stopSnake() {
   clearInterval(snakeTimer);
   snakeTimer = null;
   snakeStart.textContent = "開始";
+  snakeStart.classList.remove("hidden");
 }
 
 function startSnake() {
@@ -1402,7 +1264,7 @@ function startSnake() {
   showSnakeScore();
   placeFood();
   drawSnake();
-  snakeStart.textContent = "";
+  snakeStart.classList.add("hidden");   // 玩的時候先收起來
   snakeTimer = setInterval(moveSnake, 180);
 }
 
@@ -1418,7 +1280,7 @@ function moveSnake() {
   // 撞牆或撞到自己就結束
   if (head.x < 0 || head.x >= size || head.y < 0 || head.y >= size || onSnake(head.x, head.y)) {
     stopSnake();
-    snakeStart.textContent = "再玩";
+    snakeStart.textContent = "再玩一次";
     snakeInfo.textContent = "撞到了！得到 " + snakeScore + " 分";
     if (snakeScore > snakeRecord) {
       snakeRecord = snakeScore;

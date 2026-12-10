@@ -102,10 +102,12 @@ button.board:active,
 
 .info {
   flex: 1;
+  min-width: 0;              /* 手機比較窄時可以縮，經驗條才不會超出板子 */
   text-align: center;
 }
 
 .name {
+  overflow-wrap: anywhere;   /* 名字太長就換行 */
   font-size: 24px;
   font-weight: 700;
   line-height: 1.1;
@@ -566,109 +568,7 @@ button.board:active,
   font-weight: 700;
 }
 
-/* ===== 逛逛校園：遇到角色 ===== */
-.meet {
-  background: #6b5236;
-  overflow: hidden;
-}
-
-.meet .back {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  z-index: 2;
-}
-
-/* 右上角的稱號板 */
-.title-tag {
-  position: absolute;
-  top: calc(11% - 30px);    /* 角色卡上緣大約在畫面 11% 的地方，稱號板壓在卡片右上角 */
-  right: 14px;
-  z-index: 2;
-  padding: 8px 20px;
-  background: var(--wood);
-  font-size: 32px;
-  font-weight: 700;
-  transform: rotate(2deg);
-}
-
-/* 角色卡：擴成手機直式的圖，鋪滿整個畫面 */
-.card-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-}
-
-/* 每換一張就從旁邊滑進來 */
-.slide-in {
-  animation: slideIn 0.35s ease-out;
-}
-
-@keyframes slideIn {
-  from { transform: translateX(60px); opacity: 0; }
-  to   { transform: translateX(0); opacity: 1; }
-}
-
-/* 問題板 */
-.ask {
-  position: absolute;
-  left: 5%;
-  bottom: 24px;
-  z-index: 2;
-  width: 90%;
-  padding: 12px;
-  text-align: center;
-  font-size: 18px;
-}
-
-.ask-q {
-  font-size: 28px;
-  font-weight: 700;
-  margin: 4px 0 10px;
-}
-
-.ask-btns {
-  display: flex;
-  justify-content: center;
-  gap: 24px;
-}
-
-.yes,
-.no {
-  width: 96px;
-  height: 52px;
-  font-size: 26px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-/* 字比較多的板子用素面木頭，木紋線才不會劃過字 */
-.ask,
-.yes,
-.no {
-  background: var(--wood);
-}
-
-.yes { color: #2f7d32; }
-.no  { color: #b23a2e; }
-
-/* 「那麼挑」提醒：跳出來時抖一下 */
-.picky {
-  background: var(--wood);
-  font-size: 28px;
-  animation: shake 0.4s ease-in-out;
-}
-
-@keyframes shake {
-  0%, 100% { transform: rotate(0); }
-  25%      { transform: rotate(-4deg); }
-  75%      { transform: rotate(4deg); }
-}
-
-/* ===== 圖鑑畫面 ===== */
+/* ===== 課表畫面 ===== */
 .book {
   background-color: #4b6a32;
   padding: 20px 16px;
@@ -692,27 +592,6 @@ button.board:active,
 
 .plank h1 {
   font-size: 44px;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 12px;
-}
-
-.card {
-  height: 120px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  font-size: 20px;
-  font-weight: 700;
-}
-
-.card span {
-  font-size: 40px;
 }
 
 .tip {
@@ -804,169 +683,6 @@ button.board:active,
 @keyframes pop {
   0%   { transform: scale(0.3); opacity: 1; }
   100% { transform: scale(1.4); opacity: 0; }
-}
-
-/* ===== 攻略畫面 ===== */
-.date {
-  background: #6b5236;
-  overflow: hidden;
-}
-
-.date .back {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  z-index: 5;
-}
-
-/* 背景畫框：佔滿對話框上面的空間（不管手機多高，都不會被對話框擋到） */
-.scene {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 250px;             /* = 對話框的高度 */
-  overflow: hidden;
-  z-index: 1;
-}
-
-/* 場景圖：鋪滿對話框上面的空間，整張往上移一點（天空切掉一些） */
-.date-bg {
-  position: absolute;
-  top: -5%;
-  left: 0;
-  width: 100%;
-  height: 105%;
-  object-fit: cover;
-  object-position: center top;
-}
-
-/* 阿吉的場景：貓躺得比較低，再往上移多一點 */
-.date-bg.cat-scene {
-  top: -18%;
-  height: 118%;
-}
-
-/* 學霸學長的場景：也往上移多一點 */
-.date-bg.nerd-scene {
-  top: -12%;
-  height: 112%;
-}
-
-/* 主角：全黑背影，靠左、在角色前面 */
-.date-me {
-  position: absolute;
-  left: -6px;
-  bottom: 276px;             /* 站在名字板上面，上半身整個露出來 */
-  width: 28%;                /* 小小的在左下角，不會擋到右邊的角色 */
-  z-index: 2;
-  /* brightness(0) = 全部變黑；再加一圈淺色描邊，才看得出輪廓 */
-  filter: brightness(0) drop-shadow(2px 0 0 #f3e6c8) drop-shadow(-2px 0 0 #f3e6c8) drop-shadow(0 -2px 0 #f3e6c8);
-}
-
-/* 左上角的兩條數值 */
-.bars {
-  position: absolute;
-  top: 14px;
-  left: 10px;
-  z-index: 3;
-}
-
-.bar-row {
-  display: flex;
-  align-items: center;
-  margin-bottom: 6px;
-}
-
-/* 圓形徽章 */
-.badge {
-  width: 52px;
-  height: 52px;
-  border: 4px solid var(--ink);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 26px;
-  font-weight: 700;
-  color: #fff6e0;
-  position: relative;
-  z-index: 1;
-}
-
-.badge.love {
-  background: #d8483f;
-}
-
-.badge.sad {
-  background: #5aa04c;
-}
-
-.bar-box {
-  margin-left: -8px;         /* 條子塞在徽章後面 */
-}
-
-.bar-label {
-  margin: 0 0 2px 14px;
-  font-size: 20px;
-  font-weight: 700;
-  color: #fff6e0;
-  -webkit-text-stroke: 4px var(--ink);
-  paint-order: stroke fill;
-}
-
-.bar {
-  width: 160px;
-  height: 18px;
-  background: var(--ink);
-  border: 3px solid #d9d2c4;
-  border-left: none;
-}
-
-.bar-fill {
-  height: 100%;
-  width: 0%;
-  transition: width 0.5s;    /* 數值變化時慢慢長 */
-}
-
-.love-fill {
-  background: #d8483f;
-}
-
-.sad-fill {
-  background: #5aa04c;
-}
-
-/* 下面的對話框 */
-.talk {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 250px;
-  z-index: 4;
-  background: #c9a574;
-  border-top: 5px solid var(--ink);
-  padding: 46px 22px 0;
-}
-
-/* 說話的人名字：壓在對話框左上角 */
-.talk-name {
-  position: absolute;
-  top: -34px;
-  left: 14px;
-  padding: 8px 24px;
-  font-size: 28px;
-  font-weight: 700;
-  background: #d6b583;
-}
-
-.talk-text {
-  margin: 0;
-  font-size: 24px;
-  line-height: 1.5;
-  color: var(--ink);
-  font-weight: 700;
 }
 
 /* ===== 教學大樓：校園問答 ===== */
@@ -1370,27 +1086,6 @@ button.board:active,
   font-weight: 700;
 }
 
-/* ===== 逛逛校園：同學做的像素校園地圖 ===== */
-.campus {
-  background: #2c3e50;
-}
-
-.campus-frame {
-  position: absolute;
-  top: 64px;                 /* 上面留一條給返回鍵 */
-  left: 0;
-  width: 100%;
-  height: calc(100% - 64px);
-  border: none;
-}
-
-.campus .back {
-  position: absolute;
-  top: 8px;
-  left: 10px;
-  z-index: 5;
-}
-
 /* ===== 找地標 ===== */
 .landmark {
   background: #a3aa52 url("images/landmark-bg.webp") 80% top / cover no-repeat;   /* 往右一點，雕塑才不會被切掉 */
@@ -1539,19 +1234,65 @@ button.board:active,
   margin-top: 14px;
 }
 
-/* 狂點的大圓按鈕 */
-.tap-big {
-  display: block;
-  width: 170px;
-  height: 170px;
-  margin: 20px auto;
-  border-radius: 50%;
-  font-size: 44px;
-  font-weight: 700;
+/* 打地鼠：3×3 個洞 */
+.mole-field {
+  display: grid;
+  grid-template-columns: repeat(3, 90px);
+  grid-template-rows: repeat(3, 90px);
+  gap: 14px;
+  justify-content: center;
+  margin: 16px 0;
 }
 
-.tap-big:active {
-  transform: scale(0.94);
+/* 洞：深咖啡色橢圓 */
+.hole {
+  position: relative;
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 70%, #3b2a14 55%, #6b4e14 56%);
+  border: 3px solid var(--ink);
+}
+
+/* 地鼠：用 ::before 畫身體，平常躲在洞底下 */
+.hole::before {
+  content: "";
+  position: absolute;
+  left: 18%;
+  width: 64%;
+  height: 80%;
+  top: 100%;
+  border-radius: 50% 50% 30% 30%;
+  background: #a0703c;
+  border: 3px solid var(--ink);
+  box-sizing: border-box;
+  transition: top 0.12s;
+}
+
+/* 眼睛和鼻子 */
+.hole::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 130%;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: -12px -8px 0 var(--ink), 12px -8px 0 var(--ink);
+  transition: top 0.12s;
+}
+
+.hole.up::before {
+  top: 22%;                  /* 地鼠探出頭 */
+}
+
+.hole.up::after {
+  top: 48%;
+}
+
+.hole.hit {
+  background: radial-gradient(ellipse at 50% 70%, #f3d27a 55%, #6b4e14 56%);
 }
 
 /* 貪吃蛇 */
@@ -1603,7 +1344,6 @@ button.board:active,
 
 .pad-up { grid-column: 2; grid-row: 1; }
 .pad-left { grid-column: 1; grid-row: 2; }
-.pad-mid { grid-column: 2; grid-row: 2; font-size: 17px; }
 .pad-right { grid-column: 3; grid-row: 2; }
 .pad-down { grid-column: 2; grid-row: 3; }
 
